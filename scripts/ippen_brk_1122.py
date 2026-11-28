@@ -50,6 +50,8 @@ PARSER = budoux.load_default_japanese_parser()
 
 # 長い名前は意味の切れ目でも折れるように（狭い表の頭・カードで、はみ出さず・語の途中で切れず）
 WORDS = dict(_YWORDS)
+# 11/28 丸の説明で語の途中に見える折れを作らない
+WORDS.update({"そのものは": "そのものは", "面接の日": "面接の日"})
 
 # 中をさわらない要素
 SKIP = {"script", "style", "pre", "code", "template", "textarea", "svg", "ruby", "option", "select",

@@ -43,19 +43,17 @@ function later(){setTimeout(go,3500)}if(d.readyState==="complete")later();else w
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Kurenaido&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/cb-9ad17c3366.css" data-src="kata.css?v=2026.1120,guide-kata.css?v=2026.1120">
+<link rel="stylesheet" href="../../css/cb-6b502e276e.css" data-src="kata.css?v=2026.1120,guide-kata.css?v=2026.1120">
 <style id="ippen-guide">
 body.kata .gk{--gk-ink:var(--ink)}
 body.kata .ps.chan .who .tag{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:#fff;font-size:10.5px;letter-spacing:.06em;color:var(--sub)}
 body.kata .pair + .src{margin-top:-14px}
 body.kata .kakite{margin:0 0 36px;padding:20px 24px;border-radius:16px;background:#F8EFDC}body.kata .kk-t{margin:0;font-size:13px;font-weight:700;color:var(--sub);letter-spacing:.08em}body.kata .kk-n{margin:6px 0 4px;font-size:16px;font-weight:700}body.kata .kk-d{margin:6px 0 0;font-size:14.5px;line-height:1.85}
 body.kata .faq .qn{margin-right:8px;color:var(--link)}
-body.kata .hb .gk>h3{margin-top:26px}
 body.kata .lead2 .date{margin-top:6px}
 body.kata .gk table{max-width:100%}
 body.kata .gk .tblw,body.kata .gk .ys-table-wrap{overflow-x:auto}
 </style>
-<style id="ippen-h1">@media (max-width:420px){body.kata .hero1 h1{font-size:21px;letter-spacing:.06em}}</style>
 <link rel="stylesheet" href="../../css/cb-09b94fd878.css" data-src="kyoutsu.css?v=2026.1120">
 <style id="ippen-guide-soroe">
 /* 道具の段（チェックリスト・計算・診断）は「あお」の地。上下は kata.css の波線 */
@@ -70,7 +68,7 @@ body.kata section.sec2.gara#tsugi::before,body.kata section.sec2.gara#tsugi::aft
 body.kata section.sec2.gara#tsugi::before{top:-1px;transform:scaleY(-1)}
 body.kata section.sec2.gara#tsugi::after{bottom:-1px}
 /* 出典・注は小さな字（ほかのページの .src と同じ 13px） */
-body.kata .hb .gk p.src,body.kata .gk .term-section-note{font-size:13px!important;line-height:1.8!important;color:var(--sub)!important}
+body.kata .hb .gk p.src,body.kata .gk .term-section-note{font-size:var(--fs-small)!important;line-height:1.8!important;color:var(--sub)!important}
 /* 強めたい所は黄色の印（太字だけにしない） */
 body.kata .gk strong{padding:0 2px;background:linear-gradient(transparent 60%,#FFEDA6 60%,#FFEDA6 94%,transparent 94%)}
 /* 古い部品を新しい型の形に：注意の箱・正直な話・説明会の箱・ボタン・広告の開示 */
@@ -112,7 +110,7 @@ body.kata #matome .matome-link{margin:22px 0 0;text-align:center;font-size:15px}
 /* 1画面目（スマホ）：飾りを外し、吹き出しと人の絵を横に並べて小さく（直し2）。受け止めの1行と答えまで1画面目に入れる */
 @media (max-width:760px){
 body.kata .hero1{padding-top:12px!important;padding-bottom:22px}
-body.kata .hero1 h1{margin-top:4px!important}
+
 body.kata .hstage{display:flex!important;align-items:center;gap:6px;height:auto!important;margin:12px 0 0!important}
 body.kata .hstage>*{position:relative!important}
 body.kata .hstage>.garl,body.kata .hstage>.cld,body.kata .hstage>.deco{display:none!important}
@@ -142,7 +140,7 @@ body.kata .gk ol.yongyou{margin:0 0 18px}
 body.kata .gk .fact-row dt{width:13em}
 @media (max-width:760px){body.kata .gk .fact-row dt{width:auto}}
 /* まとめのプラスの1行 */
-body.kata #matome .setsumei-box__t{font-size:var(--fs-h2,22px)!important;line-height:1.6}
+body.kata #matome .setsumei-box__t{font-size:var(--fs-sub,20px)!important;line-height:1.6}
 body.kata #matome .setsumei-box .button--primary{margin:6px auto 14px}
 </style>
 <style id="sp1121">/* 11/21 スマホの見やすさ（scripts/ippen_sp_1121.py） */
@@ -160,7 +158,7 @@ body.kata #matome .setsumei-box .button--primary{margin:6px auto 14px}
 }
 
 @media (max-width:700px){
-  .sp-j{text-align:justify!important;text-justify:inter-character;word-break:normal!important;overflow-wrap:normal!important;line-break:normal}
+  .sp-j{text-align:left!important;text-wrap:wrap!important;word-break:normal!important;overflow-wrap:normal!important;line-break:normal}
   .sp-j wbr{display:none}
   .kg-talk .say:not(.jk),.kg-moz .say{width:max-content!important;text-align:left!important}
   .kg-moz .say br{display:inline!important}
@@ -170,9 +168,9 @@ body.kata #matome .setsumei-box .button--primary{margin:6px auto 14px}
 </style><!--sp1121-end-->
 <style id="brk1122">/* 11/22 スマホの改行：<wbr>（scripts/ippen_brk_1122.py が文節に入れた）と句読点でだけ折る。長い英数字は枠の中で折る */:is(h1,h2,h3,h4,p,li,a,dt,dd,th,td,span,small,figcaption,summary,button,strong,b,label):has(wbr){word-break:keep-all;overflow-wrap:anywhere}@media (max-width:700px){.sp-j :is(a,span,small,strong,b,label){word-break:normal!important;overflow-wrap:normal!important}}:is(.kn,.knw):not(#brk){all:unset!important}span.kn:not(#brk){white-space:nowrap!important}.sp-j span.kn:not(#brk){white-space:normal!important}:is(.ys-circle,[style*="white-space:nowrap"]) wbr{display:none}</style>
 <style id="toc1122">/* 11/22 目次の段は上の緑の続き・目次の箱は白（scripts/ippen_toc_1122.py） */body.kata section.sec2#mokuji{background:#EEF4D6!important;padding-top:8px!important;padding-bottom:40px!important}body.kata section.sec2.mokuji-tsuzuki{display:flow-root;background:#EEF4D6!important;padding-top:0!important;padding-bottom:64px!important}body.kata section.sec2.mokuji-tsuzuki:has(+section.sky)::after{content:none!important}body.kata section.sec2.green#kotae::after{content:none!important}body.kata section.sec2.mokuji-tsuzuki::after{position:absolute;left:0;right:0;height:40px;z-index:2;pointer-events:none;content:""!important;background:no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 24 Q100 6 200 24 T400 24 T600 24 T800 24 T1000 24 T1200 24 V40 H0 Z' fill='%23ECF0D8'/%3E%3C/svg%3E")!important;background-size:100% 40px!important;bottom:-39px;top:auto;transform:scaleY(-1)}body.kata #mokuji .toc{background:#fff!important}body.kata section.sec2.mokuji-tsuzuki+section.sec2:not(.sky){padding-top:64px!important}@media (max-width:760px){body.kata section.sec2#mokuji{padding-bottom:32px!important}body.kata section.sec2.mokuji-tsuzuki{padding-bottom:44px!important}body.kata section.sec2.mokuji-tsuzuki::after{height:24px;background-size:100% 24px!important;bottom:-23px}body.kata section.sec2.mokuji-tsuzuki+section.sec2:not(.sky){padding-top:48px!important}}</style>
-<style id="ir1122">body.kata section.sec2.ir.cream,body.kata section.sec2.ir.green{padding-top:104px!important;padding-bottom:104px!important}body.kata section.sec2:not(.sky):not(.cream):not(.green)+section.sec2.ir.green::before{content:""!important;position:absolute;left:0;right:0;height:40px;z-index:2;pointer-events:none;top:-39px;bottom:auto;transform:none;background:no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 24 Q100 6 200 24 T400 24 T600 24 T800 24 T1000 24 T1200 24 V40 H0 Z' fill='%23ECF0D8'/%3E%3C/svg%3E")!important;background-size:100% 40px!important}body.kata section.sec2.cream :is(.ft-row>span,.tblw,.tbl,.ofc-g,details.more,.faq details,.card,.box,.zu-box){background:#fff!important}body.kata .tobira{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 auto 28px}body.kata .tobira>img{width:84px;height:84px;object-fit:contain;margin:0 0 10px}body.kata .tobira .eye{margin:0 0 6px!important;letter-spacing:.12em}body.kata .tobira h2{font-size:26px!important;line-height:1.5!important;text-align:center!important;text-wrap:balance;margin:0!important;padding-left:0!important;background:none!important}body.kata .tobira h2 img,body.kata .tobira h2::before{display:none!important}@media (max-width:760px){body.kata section.sec2.ir.cream,body.kata section.sec2.ir.green{padding-top:68px!important;padding-bottom:68px!important}body.kata section.sec2:not(.sky):not(.cream):not(.green)+section.sec2.ir.green::before{height:24px;background-size:100% 24px!important;top:-23px}body.kata .tobira>img{width:66px;height:66px}body.kata .tobira h2{font-size:22px!important}}</style>
+<style id="ir1122">body.kata section.sec2.ir.cream,body.kata section.sec2.ir.green{padding-top:104px!important;padding-bottom:104px!important}body.kata section.sec2:not(.sky):not(.cream):not(.green)+section.sec2.ir.green::before{content:""!important;position:absolute;left:0;right:0;height:40px;z-index:2;pointer-events:none;top:-39px;bottom:auto;transform:none;background:no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 24 Q100 6 200 24 T400 24 T600 24 T800 24 T1000 24 T1200 24 V40 H0 Z' fill='%23ECF0D8'/%3E%3C/svg%3E")!important;background-size:100% 40px!important}body.kata section.sec2.cream :is(.ft-row>span,.tblw,.tbl,.ofc-g,details.more,.faq details,.card,.box,.zu-box){background:#fff!important}body.kata .tobira{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 auto 28px}body.kata .tobira>img{width:84px;height:84px;object-fit:contain;margin:0 0 10px}body.kata .tobira .eye{margin:0 0 6px!important;letter-spacing:.12em}body.kata .tobira h2{text-align:center!important;text-wrap:balance;margin:0!important;padding-left:0!important;background:none!important}body.kata .tobira h2 img,body.kata .tobira h2::before{display:none!important}@media (max-width:760px){body.kata section.sec2.ir.cream,body.kata section.sec2.ir.green{padding-top:68px!important;padding-bottom:68px!important}body.kata section.sec2:not(.sky):not(.cream):not(.green)+section.sec2.ir.green::before{height:24px;background-size:100% 24px!important;top:-23px}body.kata .tobira>img{width:66px;height:66px}}</style>
 <style id="matome1122">body.kata #matome .setsumei-box{background:#EEF4D6!important;border-color:transparent!important}</style>
-<style id="h3-maru">body.kata :is(.gk,.w.nar,.nar0) > h3{position:relative;padding-left:1.1em;font-size:18px;font-weight:700;line-height:1.5;margin:40px 0 10px}body.kata :is(.gk,.w.nar,.nar0) > h3::before{content:"";position:absolute;left:0;top:.5em;width:.55em;height:.55em;border-radius:50%;background:#FDD54F}@media(min-width:761px){body.kata :is(.gk,.w.nar,.nar0) > h3{font-size:20px;margin:44px 0 12px}}</style></head>
+</head>
 <body class="kata" data-yomi>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
   <filter id="sticker" x="-45%" y="-25%" width="190%" height="160%" color-interpolation-filters="sRGB">

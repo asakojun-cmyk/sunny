@@ -70,7 +70,6 @@ body.kata .ps.chan .who .tag{display:inline-block;margin-left:6px;padding:0 7px;
 body.kata .pair + .src{margin-top:-14px}
 body.kata .kakite{margin:0 0 36px;padding:20px 24px;border-radius:16px;background:#F8EFDC}body.kata .kk-t{margin:0;font-size:13px;font-weight:700;color:var(--sub);letter-spacing:.08em}body.kata .kk-d{margin:6px 0 0;font-size:14.5px;line-height:1.85}
 body.kata .faq .qn{margin-right:8px;color:var(--link)}
-body.kata .hb .gk>h3{margin-top:26px}
 body.kata .lead2 .date{margin-top:6px}
 body.kata .gk table{max-width:100%}
 body.kata .gk .tblw,body.kata .gk .ys-table-wrap{overflow-x:auto}
@@ -154,6 +153,9 @@ def write_css():
     s = ("/* 新しい型の記事（/school-guides/）の中に残した、計算・診断・表などの部品の見た目。\n"
          "   scripts/ippen_build_guides.py が作る（手で直さない）。guide-kit.css の写し＋古い CSS からその部品の分だけ（.gk の中だけに効く） */\n"
          + kit + "\n/* ---- 古い CSS から（.gk の中だけ） ---- */\n" + old_css() + "\n")
+    # 11/28 見出しの決まり：古い CSS から写る小見出しの指定を外す
+    s = s.replace(".gk .guide-section > h3 { margin-top: 2.2em !important; }", "")
+    s = re.sub(r"(\.gk \.kyufu-calc h3\{\s*margin: 0 0 12px;)\s*font-size: 17px;", r"\1", s)
     with open(os.path.join(CSS, "guide-kata.css"), "w", encoding="utf-8") as fh:
         fh.write(s)
 
@@ -288,6 +290,11 @@ def build(name, moto_dir):
     # 2 答え：いまの「結論」の見出しを h2 に、サニー先生の1行（新しく書く）、いまの丸い3つ・注はそのまま
     at = ans.select_one(".gk-answer__t,.ys-answer__t")
     h2a = inner(at) if at else "結論"
+    # 11/28 見出しの決まり：「結論：／キャリアコンサルタントは、／…」を意味の切れ目で折る（スマホ）
+    _t = re.sub(r"<[^>]+>", "", h2a)
+    _m = re.match(r"^(結論：)(キャリアコンサルタントは、)(.+)$", _t.strip())
+    if _m:
+        h2a = "".join(f'<span class="ori">{x}</span>' for x in _m.groups())
     for x in ans.select(".gk-answer__k,.ys-answer__k,.gk-answer__t,.ys-answer__t"):
         x.extract()
     kotae = f"""<section class="sec2 green" id="kotae"><div class="w nar">
@@ -458,7 +465,7 @@ body.kata section.sec2.gara#tsugi::before,body.kata section.sec2.gara#tsugi::aft
 body.kata section.sec2.gara#tsugi::before{top:-1px;transform:scaleY(-1)}
 body.kata section.sec2.gara#tsugi::after{bottom:-1px}
 /* 出典・注は小さな字（ほかのページの .src と同じ 13px） */
-body.kata .hb .gk p.src,body.kata .gk .term-section-note{font-size:13px!important;line-height:1.8!important;color:var(--sub)!important}
+body.kata .hb .gk p.src,body.kata .gk .term-section-note{font-size:var(--fs-small)!important;line-height:1.8!important;color:var(--sub)!important}
 /* 強めたい所は黄色の印（太字だけにしない） */
 body.kata .gk strong{padding:0 2px;background:linear-gradient(transparent 60%,#FFEDA6 60%,#FFEDA6 94%,transparent 94%)}
 /* 古い部品を新しい型の形に：注意の箱・正直な話・説明会の箱・ボタン・広告の開示 */

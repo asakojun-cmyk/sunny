@@ -43,19 +43,17 @@ function later(){setTimeout(go,3500)}if(d.readyState==="complete")later();else w
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Kurenaido&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/cb-9ad17c3366.css" data-src="kata.css?v=2026.1120,guide-kata.css?v=2026.1120">
+<link rel="stylesheet" href="../../css/cb-6b502e276e.css" data-src="kata.css?v=2026.1120,guide-kata.css?v=2026.1120">
 <style id="ippen-guide">
 body.kata .gk{--gk-ink:var(--ink)}
 body.kata .ps.chan .who .tag{display:inline-block;margin-left:6px;padding:0 7px;border-radius:999px;background:#fff;font-size:10.5px;letter-spacing:.06em;color:var(--sub)}
 body.kata .pair + .src{margin-top:-14px}
 body.kata .kakite{margin:0 0 36px;padding:20px 24px;border-radius:16px;background:#F8EFDC}body.kata .kk-t{margin:0;font-size:13px;font-weight:700;color:var(--sub);letter-spacing:.08em}body.kata .kk-d{margin:6px 0 0;font-size:14.5px;line-height:1.85}
 body.kata .faq .qn{margin-right:8px;color:var(--link)}
-body.kata .hb .gk>h3{margin-top:26px}
 body.kata .lead2 .date{margin-top:6px}
 body.kata .gk table{max-width:100%}
 body.kata .gk .tblw,body.kata .gk .ys-table-wrap{overflow-x:auto}
 </style>
-<style id="ippen-h1">@media (max-width:420px){body.kata .hero1 h1{font-size:21px;letter-spacing:.06em}}</style>
 <link rel="stylesheet" href="../../css/cb-09b94fd878.css" data-src="kyoutsu.css?v=2026.1120">
 <style id="ippen-guide-soroe">
 /* 道具の段（チェックリスト・計算・診断）は「あお」の地。上下は kata.css の波線 */
@@ -70,7 +68,7 @@ body.kata section.sec2.gara#tsugi::before,body.kata section.sec2.gara#tsugi::aft
 body.kata section.sec2.gara#tsugi::before{top:-1px;transform:scaleY(-1)}
 body.kata section.sec2.gara#tsugi::after{bottom:-1px}
 /* 出典・注は小さな字（ほかのページの .src と同じ 13px） */
-body.kata .hb .gk p.src,body.kata .gk .term-section-note{font-size:13px!important;line-height:1.8!important;color:var(--sub)!important}
+body.kata .hb .gk p.src,body.kata .gk .term-section-note{font-size:var(--fs-small)!important;line-height:1.8!important;color:var(--sub)!important}
 /* 強めたい所は黄色の印（太字だけにしない） */
 body.kata .gk strong{padding:0 2px;background:linear-gradient(transparent 60%,#FFEDA6 60%,#FFEDA6 94%,transparent 94%)}
 /* 古い部品を新しい型の形に：注意の箱・正直な話・説明会の箱・ボタン・広告の開示 */
@@ -112,7 +110,7 @@ body.kata .gk .honest-link,body.kata .gk .setsumei-box{padding:20px 18px!importa
 }
 
 @media (max-width:700px){
-  .sp-j{text-align:justify!important;text-justify:inter-character;word-break:normal!important;overflow-wrap:normal!important;line-break:normal}
+  .sp-j{text-align:left!important;text-wrap:wrap!important;word-break:normal!important;overflow-wrap:normal!important;line-break:normal}
   .sp-j wbr{display:none}
   .kg-talk .say:not(.jk),.kg-moz .say{width:max-content!important;text-align:left!important}
   .kg-moz .say br{display:inline!important}
@@ -122,7 +120,7 @@ body.kata .gk .honest-link,body.kata .gk .setsumei-box{padding:20px 18px!importa
 </style><!--sp1121-end-->
 <style id="brk1122">/* 11/22 スマホの改行：<wbr>（scripts/ippen_brk_1122.py が文節に入れた）と句読点でだけ折る。長い英数字は枠の中で折る */:is(h1,h2,h3,h4,p,li,a,dt,dd,th,td,span,small,figcaption,summary,button,strong,b,label):has(wbr){word-break:keep-all;overflow-wrap:anywhere}@media (max-width:700px){.sp-j :is(a,span,small,strong,b,label){word-break:normal!important;overflow-wrap:normal!important}}:is(.kn,.knw):not(#brk){all:unset!important}span.kn:not(#brk){white-space:nowrap!important}.sp-j span.kn:not(#brk){white-space:normal!important}:is(.ys-circle,[style*="white-space:nowrap"]) wbr{display:none}</style>
 <style id="toc1122">/* 11/22 目次の段は上の緑の続き・目次の箱は白（scripts/ippen_toc_1122.py） */body.kata section.sec2#mokuji{background:#EEF4D6!important;padding-top:8px!important;padding-bottom:40px!important}body.kata section.sec2.mokuji-tsuzuki{display:flow-root;background:#EEF4D6!important;padding-top:0!important;padding-bottom:64px!important}body.kata section.sec2.mokuji-tsuzuki:has(+section.sky)::after{content:none!important}body.kata section.sec2.green#kotae::after{content:none!important}body.kata section.sec2.mokuji-tsuzuki::after{position:absolute;left:0;right:0;height:40px;z-index:2;pointer-events:none;content:""!important;background:no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 24 Q100 6 200 24 T400 24 T600 24 T800 24 T1000 24 T1200 24 V40 H0 Z' fill='%23ECF0D8'/%3E%3C/svg%3E")!important;background-size:100% 40px!important;bottom:-39px;top:auto;transform:scaleY(-1)}body.kata #mokuji .toc{background:#fff!important}body.kata section.sec2.mokuji-tsuzuki+section.sec2:not(.sky){padding-top:64px!important}@media (max-width:760px){body.kata section.sec2#mokuji{padding-bottom:32px!important}body.kata section.sec2.mokuji-tsuzuki{padding-bottom:44px!important}body.kata section.sec2.mokuji-tsuzuki::after{height:24px;background-size:100% 24px!important;bottom:-23px}body.kata section.sec2.mokuji-tsuzuki+section.sec2:not(.sky){padding-top:48px!important}}</style>
-<style id="ir1122">/* 11/22 段の扉＋ベージュと白の交互（scripts/ippen_irodori_1122.py）。11/22 ちゃんのOKで、統一の決まり（11/19）の段の地に「ベージュ（cream）」を足した */body.kata section.sec2.ir.cream,body.kata section.sec2.ir.green{padding-top:104px!important;padding-bottom:104px!important}body.kata section.sec2:not(.sky):not(.cream):not(.green)+section.sec2.ir.green::before{content:""!important;position:absolute;left:0;right:0;height:40px;z-index:2;pointer-events:none;top:-39px;bottom:auto;transform:none;background:no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 24 Q100 6 200 24 T400 24 T600 24 T800 24 T1000 24 T1200 24 V40 H0 Z' fill='%23ECF0D8'/%3E%3C/svg%3E")!important;background-size:100% 40px!important}body.kata section.sec2.cream :is(.ft-row>span,.tblw,.tbl,.ofc-g,details.more,.faq details,.card,.box,.zu-box){background:#fff!important}body.kata .tobira{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 auto 28px}body.kata .tobira>img{width:84px;height:84px;object-fit:contain;margin:0 0 10px}body.kata .tobira .eye{margin:0 0 6px!important;letter-spacing:.12em}body.kata .tobira h2{font-size:26px!important;line-height:1.5!important;text-align:center!important;text-wrap:balance;margin:0!important;padding-left:0!important;background:none!important}body.kata .tobira h2 img,body.kata .tobira h2::before{display:none!important}@media (max-width:760px){body.kata section.sec2.ir.cream,body.kata section.sec2.ir.green{padding-top:68px!important;padding-bottom:68px!important}body.kata section.sec2:not(.sky):not(.cream):not(.green)+section.sec2.ir.green::before{height:24px;background-size:100% 24px!important;top:-23px}body.kata .tobira>img{width:66px;height:66px}body.kata .tobira h2{font-size:22px!important}}</style>
+<style id="ir1122">/* 11/22 段の扉＋ベージュと白の交互（scripts/ippen_irodori_1122.py）。11/22 ちゃんのOKで、統一の決まり（11/19）の段の地に「ベージュ（cream）」を足した */body.kata section.sec2.ir.cream,body.kata section.sec2.ir.green{padding-top:104px!important;padding-bottom:104px!important}body.kata section.sec2:not(.sky):not(.cream):not(.green)+section.sec2.ir.green::before{content:""!important;position:absolute;left:0;right:0;height:40px;z-index:2;pointer-events:none;top:-39px;bottom:auto;transform:none;background:no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 24 Q100 6 200 24 T400 24 T600 24 T800 24 T1000 24 T1200 24 V40 H0 Z' fill='%23ECF0D8'/%3E%3C/svg%3E")!important;background-size:100% 40px!important}body.kata section.sec2.cream :is(.ft-row>span,.tblw,.tbl,.ofc-g,details.more,.faq details,.card,.box,.zu-box){background:#fff!important}body.kata .tobira{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 auto 28px}body.kata .tobira>img{width:84px;height:84px;object-fit:contain;margin:0 0 10px}body.kata .tobira .eye{margin:0 0 6px!important;letter-spacing:.12em}body.kata .tobira h2{text-align:center!important;text-wrap:balance;margin:0!important;padding-left:0!important;background:none!important}body.kata .tobira h2 img,body.kata .tobira h2::before{display:none!important}@media (max-width:760px){body.kata section.sec2.ir.cream,body.kata section.sec2.ir.green{padding-top:68px!important;padding-bottom:68px!important}body.kata section.sec2:not(.sky):not(.cream):not(.green)+section.sec2.ir.green::before{height:24px;background-size:100% 24px!important;top:-23px}body.kata .tobira>img{width:66px;height:66px}}</style>
 </head>
 <body class="kata" data-yomi>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -162,7 +160,7 @@ body.kata .gk .honest-link,body.kata .gk .setsumei-box{padding:20px 18px!importa
 
 <section class="sec2 green" id="kotae"><div class="w nar">
   <p class="eye c">答え</p>
-  <h2 class="c bk"><span class="knw">結論：<span class="kn">キャリア</span><wbr><span class="kn">コンサルタント</span>は、<wbr/>独学で<wbr/>取れる？<wbr/></span></h2>
+  <h2 class="c bk"><span class="ori">結論：</span><span class="ori"><span class="kn">キャリア</span><wbr><span class="kn">コンサルタント</span>は、</span><span class="ori">独学で<wbr/>取れる？</span></h2>
   <div class="sun2">
     <img src="../../img/kata/sunny.webp" alt="サニー先生" loading="lazy" decoding="async">
     <p class="sb"><span class="who"><span class="knw"><span class="kn">サニー</span>先生</span></span>独学だけでは<wbr>受験できないよ。<wbr>受験資格が<wbr>いるからね。<wbr>でも、<b class="mark">試験の<wbr>勉強<wbr>その<wbr>ものは<wbr>独学でも<wbr>進められる</b>よ。</p>
@@ -172,7 +170,7 @@ body.kata .gk .honest-link,body.kata .gk .setsumei-box{padding:20px 18px!importa
 
 <div class="gk-circles">
 <a class="gk-circle" href="#sec-0"><span class="gk-circle__when">受験資格</span><span class="gk-circle__yen gk-circle__yen--word">独学×</span><span class="gk-circle__memo"><span class="knw"><span class="kn">テキスト</span>だけでは、<wbr/>申し込みの<wbr/>時点で<wbr/>止まってしまう</span></span><span class="gk-circle__go">くわしく ▼</span></a>
-<a class="gk-circle" href="#sec-3"><span class="gk-circle__when">試験の勉強</span><span class="gk-circle__yen gk-circle__yen--word">独学○</span><span class="gk-circle__memo">受験資格が<wbr/>あれば、<wbr/>勉強<wbr/>その<wbr/>ものは<wbr/>独学で<wbr/>進められる</span><span class="gk-circle__go">くわしく ▼</span></a>
+<a class="gk-circle" href="#sec-3"><span class="gk-circle__when">試験の勉強</span><span class="gk-circle__yen gk-circle__yen--word">独学○</span><span class="gk-circle__memo">受験資格が<wbr/>あれば、<wbr/>勉強<wbr/>そのものは<wbr/>独学で<wbr/>進められる</span><span class="gk-circle__go">くわしく ▼</span></a>
 </div>
 <p class="gk-answer__note">受験する<wbr/>人の<b>約9割は、<wbr/>養成講習を<wbr/>修了した<wbr/>人</b>です(第31回試験)。<wbr/></p>
 </div>

@@ -41,7 +41,6 @@ a{color:var(--link);text-underline-offset:5px}
 .worry .bub{position:relative;padding:8px 16px;border-radius:16px;background:#FBF1DC;font-family:"Zen Kurenaido";font-size:17px;line-height:1.6}
 .worry .lb{display:block;font-family:"Zen Kaku Gothic New";font-size:11.5px;color:var(--sub);letter-spacing:.1em}
 .seo{margin:0;font-size:12.5px;color:var(--sub);letter-spacing:.08em}
-h1{margin:4px 0 0;font-size:33px;font-weight:500;line-height:1.55;letter-spacing:.12em}
 h1 .pr{vertical-align:8px}
 .ans{margin-top:16px;padding:14px 18px;border-radius:18px;background:#fff;border:1.5px solid var(--line);font-size:15.5px}
 .ans .k{display:inline-block;margin-right:8px;padding:0 10px;border-radius:999px;background:var(--pale);font-size:12.5px;font-weight:700;letter-spacing:.1em}
@@ -51,7 +50,6 @@ h1 .pr{vertical-align:8px}
 .sec{padding:44px 0 8px}
 .sec.g{background:var(--grass);padding-bottom:40px}
 .sec.c{background:var(--cream);padding-bottom:40px}
-h2{margin:0 0 6px;font-size:25px;font-weight:500;letter-spacing:.12em;line-height:1.6}
 h3{margin:0;font-size:17px;font-weight:700;letter-spacing:.06em;line-height:1.6}
 .lead{margin:0 0 14px;font-size:14.5px;color:var(--sub)}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -131,8 +129,6 @@ details .in{padding:0 4px 14px;font-size:14.5px}
   .ph .w{grid-template-columns:1fr;gap:12px}
   .ph .art{justify-content:flex-end}
   .ph .art img{max-height:110px;width:auto}
-  h1{font-size:25px}
-  h2{font-size:21px}
   .worry img{width:48px;height:48px}
   .worry .bub{font-size:15.5px}
   .cards,.cards.two,.cards.four{grid-template-columns:1fr}
@@ -150,11 +146,11 @@ details .in{padding:0 4px 14px;font-size:14.5px}
 .card .big{font-size:34px;line-height:1.3}
 @media (max-width:760px){.card .big{font-size:29px}}
 /* 11/20 字の大きさの決まりは html:root で（修正サイトの書き込み道具 ink-tools.css が :root に別の --fs-h2 などを置き、あとから読まれて上書きしていたため。本番の値は同じ） */
-html:root{--fs-h1:34px;--fs-h2:22px;--fs-h3:18px;--fs-body:16px;--fs-cap:12.5px;--fs-talk:17px}
-@media (max-width:760px){html:root{--fs-h1:24px;--fs-h2:19px;--fs-h3:16.5px;--fs-body:15px;--fs-cap:12px;--fs-talk:16px}}
+html:root{--fs-h1:34px;--fs-h2:26px;--fs-sub:20px;--fs-small:13.5px;--fs-h3:18px;--fs-body:16px;--fs-cap:12.5px;--fs-talk:17px}
+@media (max-width:760px){html:root{--fs-h1:24px;--fs-h2:22px;--fs-sub:18px;--fs-h3:16.5px;--fs-body:15px;--fs-cap:12px;--fs-talk:16px}}
 body{font-size:var(--fs-body);line-height:2;letter-spacing:.06em}
 h1{font-size:var(--fs-h1);font-weight:700;line-height:1.55;letter-spacing:.08em}
-h2{font-size:var(--fs-h2);font-weight:500;line-height:1.65;letter-spacing:.1em}
+h2{font-size:var(--fs-h2);font-weight:500;line-height:1.5;letter-spacing:.1em}
 h3{font-size:var(--fs-h3);font-weight:500;line-height:1.65;letter-spacing:.06em}
 p,li{font-size:inherit}
 .src,.cap,.eye,.note,small.cap{font-size:var(--fs-cap);line-height:1.8;letter-spacing:.06em}
@@ -163,7 +159,7 @@ body.kata .w.nar{max-width:820px}
 body.kata .eye{margin:0;font-size:12.5px;color:var(--sub);letter-spacing:.16em}
 body.kata .c{text-align:center}
 body.kata h1{margin:6px 0 0}
-body.kata h2{margin:8px 0 0}
+body.kata h2{margin:8px 0 28px}
 body.kata .src{margin-top:18px;font-size:11.5px;line-height:1.8;color:var(--sub)}
 body.kata .sec2{position:relative;padding:72px 0 80px;background:#fff}
 body.kata .sec2.green,body.kata .sec2.sky,body.kata .sec2.gara{margin-top:0}
@@ -320,7 +316,6 @@ body.kata .lead2 p{margin:0 0 14px;font-size:16px;line-height:2.1}
 body.kata .toc ol{font-size:14.5px}
 body.kata .hb{padding:64px 0 56px}
 body.kata .hb + .hb{padding-top:24px}
-body.kata .hb h2{margin:6px 0 22px}
 body.kata .hb p{margin:0 0 18px;font-size:16px;line-height:2.05}
 body.kata .hb ul{margin:0 0 18px;padding-left:1.3em;font-size:15.5px;line-height:2}
 body.kata .nar0{max-width:820px;margin:0 auto}
@@ -384,9 +379,7 @@ body.kata .res .part{background:#F6F8EE}
 body.kata .res .part.out{background:#FFF4EC}
 body.kata .hb{padding:80px 0 30px}
 body.kata .hb + .hb{padding-top:70px}
-body.kata .hb h2{margin:6px 0 18px}
 body.kata .lead1{margin:0 0 18px!important;font-size:18.5px!important;font-weight:700;line-height:1.9!important}
-body.kata .h3s{margin:34px 0 12px;}
 body.kata .guide-mo{display:grid;grid-template-columns:52px auto;gap:10px;align-items:center;justify-content:start;margin:0 0 20px}
 body.kata .guide-mo img{width:52px}
 body.kata .guide-mo p{position:relative;margin:0;padding:10px 16px;border-radius:18px;background:#FFF1C9;font-size:14.5px;line-height:1.7}
@@ -574,7 +567,6 @@ body.kata .anim-wrap{margin:36px 0 44px!important}
 body.kata .chips-box,body.kata .cream-box{margin:28px 0 36px!important}
 body.kata .hb p{font-size:var(--fs-body)!important}
 body.kata .lead1{font-size:calc(var(--fs-body) + 2px)!important}
-body.kata .h3s{margin:44px 0 14px!important}
 @media (max-width:760px){body.kata .ft-line{border-left-color:#BFD3EA!important}
 body.kata .fig-t{margin:36px 0 40px!important}}
 body.kata #kotae .sb{font-size:calc(var(--fs-talk) + 1px)!important;line-height:1.9!important;padding:22px 28px!important}
@@ -629,8 +621,8 @@ body.kata .hb{padding-top:136px!important;padding-bottom:40px!important}
 body.kata .hb h2{display:flex;align-items:center;gap:10px}
 body.kata .hb h2::before{content:"";flex:none;width:28px;height:28px;background:url("../img/parts/t/05_pinwheel-64.webp") center/contain no-repeat}
 @media (max-width:760px){body.kata .hb{padding-top:92px!important}body.kata .hb h2::before{width:24px;height:24px}}
-body.kata .src{font-size:13px!important;line-height:1.8}
-body.kata .eye{font-size:13px!important;letter-spacing:.08em!important}
+body.kata .src,body.kata .hb p.src{font-size:var(--fs-small)!important;line-height:1.8!important}
+body.kata .eye,body.kata .note{font-size:var(--fs-small)!important;letter-spacing:.08em!important}
 body.kata .vnote,body.kata .vhint,body.kata .toc3 .tx,body.kata .toc3 .tsub,body.kata .ft-row small,body.kata .qb .lb,body.kata .steps3 small,body.kata .tn{font-size:14px!important}
 body.kata .hb p.lead1{font-weight:500!important;font-size:18px!important;color:var(--ink)}
 body.kata .hb > .w.nar,body.kata .hb .nar0{max-width:744px}
@@ -824,3 +816,40 @@ body.kata .ps.chan img{aspect-ratio:1/1;object-fit:cover;border-radius:50%;borde
 /* 11/22 ちゃん「キャリコンになるまでの期間は、試験日から逆算 の図解が重なってる」：
    上の14%が縦の図（.zu-v とスマホ）にも効いて、点線の間が0になり、丸と札が重なっていた。横に並ぶ図（PC）だけに効かせる */
 @media (min-width:761px){body.kata .zu-time:not(.zu-v) .zu-span,body.kata .zu-time:not(.zu-v) .zu-span.zu-14{flex:0 0 14%}}
+/* 1128 見出し・吹き出しの決まり（11/28 ちゃんOK） */
+/* h1 ページの題 */
+body.kata .hero1 h1{margin:10px 0 0}
+
+/* h3 本文の小見出し（頭に黄色い丸） */
+body.kata :is(.gk,.w.nar,.nar0,.term-exam-advice,.term-similar)>h3{position:relative;margin:44px 0 12px;padding-left:1.1em;font-size:var(--fs-sub);font-weight:700;line-height:1.5;text-align:left}
+body.kata :is(.gk,.w.nar,.nar0,.term-exam-advice,.term-similar)>h3::before{content:"";position:absolute;left:0;top:.5em;width:.55em;height:.55em;border-radius:50%;background:var(--hat)}
+@media (max-width:760px){body.kata :is(.gk,.w.nar,.nar0,.term-exam-advice,.term-similar)>h3{margin:40px 0 10px}}
+
+/* 扉のない h2「結論：…」を意味の切れ目で折る（HTML 側で <span class="ori"> で区切る・スマホだけ） */
+@media (max-width:760px){body.kata h2 .ori{display:block}}
+
+/* ここから下の吹き出しの段は、スマホ（760px以下）だけ。PCは「いまのまま」（11/28 ちゃん「はい」） */
+@media (max-width:760px){
+/* 吹き出し（サニー先生・モヤン・悩みの箱・声）：左そろえで自然に流す（11/28 ちゃん「両端そろえは読みにくい」）。
+   <wbr>・<br> と文節の keep-all はここでは効かせない（台本がまた入れても戻らないように :not(#a) で強くする）。 */
+body.kata :is(.ps>p,.pm>p,.guide-mo p,.mini p,.sb,.qb,.vq,.mini-say__bubble):not(#a){word-break:normal!important;overflow-wrap:anywhere!important;line-break:strict!important;text-align:left!important;text-wrap:wrap!important}
+body.kata :is(.ps>p,.pm>p,.guide-mo p,.mini p,.sb,.qb,.vq,.mini-say__bubble) :is(wbr,br):not(#a):not(#b){display:none!important}
+body.kata :is(.ps>p,.pm>p,.guide-mo p,.mini p,.sb,.qb,.vq,.mini-say__bubble) :is(a,b,strong,small,span,.kn,.knw):not(#a):not(#b){word-break:normal!important;overflow-wrap:anywhere!important;white-space:normal!important}
+
+/* 案2「箱を広げる」（11/28 ちゃん「案２の上段でお願い」）。スマホは絵を小さくして、字の入る幅を広げる。基準の箱＝独学の「答え」（サニー先生52px・内側14px） */
+body.kata .ps:not(#a){grid-template-columns:48px minmax(0,1fr)!important;gap:8px!important}
+body.kata .ps img:not(#a){width:48px!important}
+body.kata .pm:not(#a){grid-template-columns:auto 48px!important;gap:8px!important}
+body.kata .pm img:not(#a){width:48px!important}
+body.kata .sun2:not(.rev):not(#a){grid-template-columns:52px minmax(0,1fr)!important;gap:10px!important}
+body.kata .sun2.rev:not(#a){grid-template-columns:minmax(0,1fr) 52px!important;gap:10px!important}
+body.kata .sun2 img:not(#a){width:52px!important}
+body.kata .guide-mo.solo:not(#a){grid-template-columns:auto 52px!important}
+body.kata .guide-mo.solo img:not(#a){width:52px!important}
+body.kata .mini:not(#a){grid-template-columns:48px minmax(0,1fr)!important;gap:8px!important}
+body.kata .mini img:not(#a){width:48px!important}
+body.kata .vtop:not(#a){grid-template-columns:56px minmax(0,1fr)!important;gap:8px!important}
+body.kata .vtop img:not(#a){width:56px!important}
+body.kata :is(.ps>p,.pm>p,.guide-mo p,.mini p,.sb,.qb,.vq,.mini-say__bubble):not(#a):not(#b){padding-left:14px!important;padding-right:14px!important}
+}
+@media (max-width:340px){html:root{--fs-h1:22px}} /* 11/28 320で学校名の1行目が右に切れないように、340px以下だけ題を22px */

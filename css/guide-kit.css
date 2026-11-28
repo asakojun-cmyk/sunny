@@ -129,7 +129,7 @@ a.gk-circle:hover { transform: translateY(-3px); }
 .gk-toc { margin: 56px auto 24px; }
 .gk details.disclosure { margin: 0 0 8px !important; }
 .gk .guide-section > p, .gk .guide-section > ul, .gk .guide-section > ol, .gk .guide-section > .fact-table, .gk .guide-section > .gk-nums { margin-bottom: 1.4em; }
-.gk .guide-section > h3 { margin-top: 2.2em !important; }
+
 .gk-talk { margin: 44px 0 8px; gap: 16px; }
 .gk .guide-section > .term-section-note + .gk-talk, .gk .guide-section > p + .gk-talk { margin-top: 44px; }
 @media (max-width: 480px) {
@@ -384,3 +384,18 @@ main .gk details.school-disclosure + .school-section { margin-top: 44px !importa
 .gk-road .gk-road__step:not(:last-child)::after { color: #d8664c; opacity: 1; }
 .gk .gk-road .gk-zu__note { padding-top: 22px; max-width: none; }
 @media (max-width: 480px) { .gk-zu.gk-road { padding: 32px 16px 24px; border-radius: 20px; } }
+/* 丸（サークル）：本文は中央、札・名前・金額・本文・くわしくの高さをそろえる。
+   丸は kata でないページ（human-academy・pasona）にもあるので body.kata を付けない。css/guide-kit.css と guide-kata.css に足す */
+body .gk-circle__memo,body .gk-circle__memo *{text-align:center!important}
+body .gk-circle__memo{justify-self:stretch}
+/* 説明は左右の余白を詰めて字間を0に（375で3行になるのを2行に）。高さは、どの組も2行の幅では2行ぶんだけ確保する */
+@media (max-width:760px){
+body .gk-circle{padding-left:5px!important;padding-right:5px!important}
+body .gk-circle__memo,body .gk-circle__memo *{letter-spacing:0!important}
+body .gk-circle__memo{min-height:2lh}
+body .gk-circle .gk-circle__yen{height:var(--gk-yen-h)!important;margin:0!important;line-height:1!important;align-self:center}
+}
+@media (max-width:340px){body .gk-circle__memo{min-height:3lh}}
+/* 11/28 320〜359は丸が小さいので、行と余白を詰めて、説明と「くわしく」が重ならないようにする */
+@media (max-width:359px){body .gk .gk-circle,body .gk-circle{row-gap:1px!important;--gk-yen-h:1.6rem;padding-top:6px!important;padding-bottom:6px!important}body .gk-circle__memo{line-height:1.4!important;min-height:3lh}body .gk-circle__go{margin-top:1px!important}body .gk-circles:has(.gk-circle__name) .gk-circle{--gk-nm:.95rem}}
+

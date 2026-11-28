@@ -74,7 +74,7 @@ KG = """
 # まん中揃えにしてある所はさわらない（見た目で左揃えのものだけに印をつける）。
 ALLP = """
 @media (max-width:700px){
-  .sp-j{text-align:justify!important;text-justify:inter-character;word-break:normal!important;overflow-wrap:normal!important;line-break:normal}
+  .sp-j{text-align:left!important;text-wrap:wrap!important;word-break:normal!important;overflow-wrap:normal!important;line-break:normal}
   .sp-j wbr{display:none}
   .kg-talk .say:not(.jk),.kg-moz .say{width:max-content!important;text-align:left!important}
   .kg-moz .say br{display:inline!important}

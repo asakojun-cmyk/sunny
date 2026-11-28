@@ -89,8 +89,7 @@ PAGES = {
 
 
 # スマホ（〜420px）で h1 の1行目（学校名など・折り返さない）が右にはみ出さないように
-H1_SP = ('<style id="ippen-h1">@media (max-width:420px){body.kata .hero1 h1{font-size:21px;letter-spacing:.06em}}'
-         '</style>')
+H1_SP = ""  # 11/28 見出しの決まり：スマホの h1 は kata.css の 24px
 
 
 def rel(path, site_path):
