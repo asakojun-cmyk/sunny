@@ -48,12 +48,19 @@ h1,h2,h3,h4,h5,.site-logo__ja,a.button,.picnic-button,.map-guide__go,.kc__go,.ex
 @media (max-width:700px){
   .sp-j{text-align:left!important;text-wrap:wrap!important;word-break:normal!important;overflow-wrap:normal!important;line-break:normal}
   .sp-j wbr{display:none}
+  /* 2026-11-29 iPhoneの横ずれ・ボタンの割れ */
+  .sp-j.sp-j.sp-j{word-break:normal!important}
+  .freq-legend .freq-legend__note{white-space:normal!important}
+  #hito h2 .nw{white-space:normal!important}
+  .lesson__controls{flex-wrap:wrap}
+  .lesson__controls .lesson__play{flex:0 0 auto;white-space:nowrap}
   .kg-talk .say:not(.jk),.kg-moz .say{width:max-content!important;text-align:left!important}
   .kg-moz .say br{display:inline!important}
   .kg-moz .say .pc{display:inline!important}.kg-moz .say .sp{display:none!important}
 }
 </style><script>(function(){if(!matchMedia('(max-width:700px)').matches)return;function f(){var q=document.querySelectorAll('p,li,dd,blockquote,figcaption');for(var i=0;i<q.length;i++){var e=q[i],a=getComputedStyle(e).textAlign;if((a==='start'||a==='left')&&e.textContent.replace(/\s/g,'').length>20&&e.clientWidth>250&&parseFloat(getComputedStyle(e).fontSize)<17.5&&!e.closest('nav,header,footer,.crumb,table,.kgp'))e.classList.add('sp-j')}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',f);else f()})();</script><style>
 </style><!--sp1121-end-->
+<style>.hani h3 .hani__level{white-space:normal!important}</style>
 </head>
 <body>
 <a class="skip-link" href="#main">本文へ移動</a>

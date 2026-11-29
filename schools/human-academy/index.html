@@ -49,6 +49,12 @@ h1,h2,h3,h4,h5,.site-logo__ja,a.button,.picnic-button,.map-guide__go,.kc__go,.ex
 @media (max-width:700px){
   .sp-j{text-align:left!important;text-wrap:wrap!important;word-break:normal!important;overflow-wrap:normal!important;line-break:normal}
   .sp-j wbr{display:none}
+  /* 2026-11-29 iPhoneの横ずれ・ボタンの割れ */
+  .sp-j.sp-j.sp-j{word-break:normal!important}
+  .freq-legend .freq-legend__note{white-space:normal!important}
+  #hito h2 .nw{white-space:normal!important}
+  .lesson__controls{flex-wrap:wrap}
+  .lesson__controls .lesson__play{flex:0 0 auto;white-space:nowrap}
   .kg-talk .say:not(.jk),.kg-moz .say{width:max-content!important;text-align:left!important}
   .kg-moz .say br{display:inline!important}
   .kg-moz .say .pc{display:inline!important}.kg-moz .say .sp{display:none!important}
@@ -88,9 +94,9 @@ h1,h2,h3,h4,h5,.site-logo__ja,a.button,.picnic-button,.map-guide__go,.kc__go,.ex
     <h2 class="gk-toc__t" id="gk-toc-t">このページで<wbr>わかること</h2>
     <p class="gk-toc__lede">気になるところから<wbr>読めます</p>
     <ol>
-      <li><a href="#money"><span class="gk-toc__no num">1</span><span class="gk-toc__body"><b>全部で、<wbr>いくらかかる？<wbr></b><small>受講料32.23万円＋入学金5.5万円。<wbr>教材費は<wbr>別</small></span><span class="gk-toc__arw" aria-hidden="true">▶︎</span></a></li>
+      <li><a href="#money"><span class="gk-toc__no num">1</span><span class="gk-toc__body"><b>全部で、<wbr>いくらかかる？<wbr></b><small>受講料32.23万円＋入学金<wbr><span style="white-space:nowrap">5.5</span>万円。<wbr>教材費は<wbr>別</small></span><span class="gk-toc__arw" aria-hidden="true">▶︎</span></a></li>
       <li><a href="#how"><span class="gk-toc__no num">2</span><span class="gk-toc__body"><b>どうやって<wbr>受ける？<wbr> どの<wbr>くらい<wbr>かかる？<wbr></b><small>通学・オンライン・通信から<wbr>選べて、<wbr>最短3か<wbr>月</small></span><span class="gk-toc__arw" aria-hidden="true">▶︎</span></a></li>
-      <li><a href="#finish"><span class="gk-toc__no num">3</span><span class="gk-toc__body"><b>休んだら？<wbr> 試験対策は？<wbr></b><small>1日単位の<wbr>無料振替と、<wbr>AIドリル1,800問以上</small></span><span class="gk-toc__arw" aria-hidden="true">▶︎</span></a></li>
+      <li><a href="#finish"><span class="gk-toc__no num">3</span><span class="gk-toc__body"><b>休んだら？<wbr> 試験対策は？<wbr></b><small>1日単位の<wbr>無料振替と、<wbr>AIドリル<wbr><span style="white-space:nowrap">1,800</span>問以上</small></span><span class="gk-toc__arw" aria-hidden="true">▶︎</span></a></li>
       <li><a href="#faq"><span class="gk-toc__no num">4</span><span class="gk-toc__body"><b>よく<wbr>ある<wbr>質問</b><small>いくら？<wbr> 給付金は？<wbr> 休んだら？<wbr> など<wbr>5つ</small></span><span class="gk-toc__arw" aria-hidden="true">▶︎</span></a></li>
     </ol>
   </nav>
@@ -143,7 +149,7 @@ h1,h2,h3,h4,h5,.site-logo__ja,a.button,.picnic-button,.map-guide__go,.kc__go,.ex
     </dl>
     <div class="gk-talk">
       <div class="mini-say mini-say--chan"><span class="mini-say__avatar" aria-hidden="true"><img src="../../img/chan-map-s.webp" alt="" width="44" height="44" loading="lazy"></span><p class="mini-say__bubble"><b>ちゃん<span class="mini-say__tag">運営者</span></b>わたしは<wbr>ヒューマンアカデミーは<wbr>受けていません。<wbr>この<wbr>下は、<wbr><strong>公式サイトで<wbr>確かめた<wbr>情報だけ</strong>で<wbr>まとめています。<wbr></p></div>
-      <div class="mini-say mini-say--moyan"><span class="mini-say__avatar" aria-hidden="true"><img src="../../img/parts/07_moyan_school_hat_crying.webp" alt="" width="44" height="44" loading="lazy"></span><p class="mini-say__bubble"><b>モヤン</b>受講料の<wbr>ほかに、<wbr><strong>入学金が<wbr>5.5万円</strong>かかるんだね。<wbr></p></div>
+      <div class="mini-say mini-say--moyan"><span class="mini-say__avatar" aria-hidden="true"><img src="../../img/parts/07_moyan_school_hat_crying.webp" alt="" width="44" height="44" loading="lazy"></span><p class="mini-say__bubble"><b>モヤン</b>受講料の<wbr>ほかに、<wbr><strong>入学金が<wbr><wbr><span style="white-space:nowrap">5.5</span>万円</strong>かかるんだね。<wbr></p></div>
       <div class="mini-say mini-say--sunny"><span class="mini-say__avatar" aria-hidden="true"><img src="../../img/parts/06_sun_character.webp" alt="" width="44" height="44" loading="lazy"></span><p class="mini-say__bubble"><b>サニー先生</b>そう。<wbr>それに<wbr>教材費も<wbr>別に<wbr>かかる。<wbr>くらべる<wbr>ときは<wbr><strong>「受講料＋入学金＋教材費」の<wbr>合計</strong>で<wbr>見よう。<wbr>教材費の<wbr>金額は、<wbr>説明会で<wbr>聞いて<wbr>おくと<wbr>安心だよ。<wbr></p></div>
       
     </div>
@@ -219,7 +225,7 @@ h1,h2,h3,h4,h5,.site-logo__ja,a.button,.picnic-button,.map-guide__go,.kc__go,.ex
   </div>
       <div class="fact-row">
     <dt>試験対策</dt>
-    <dd>あり<wbr>(学科・論述・面接の<wbr>各対策。<wbr>AI搭載ドリル1,800問以上)
+    <dd>あり<wbr>(学科・論述・面接の<wbr>各対策。<wbr>AI搭載ドリル<wbr><span style="white-space:nowrap">1,800</span>問以上)
           
           <wbr><span class="fact-row__source">(<a class="txt-link" href="https://haa.athuman.com/academy/career/" rel="noopener nofollow" target="_blank">出典</a><wbr> / 確認日: 2026年9月24日)</span>
         </dd>
@@ -234,7 +240,7 @@ h1,h2,h3,h4,h5,.site-logo__ja,a.button,.picnic-button,.map-guide__go,.kc__go,.ex
     </dl>
     <div class="gk-talk">
       <div class="mini-say mini-say--sunny"><span class="mini-say__avatar" aria-hidden="true"><img src="../../img/parts/06_sun_character.webp" alt="" width="44" height="44" loading="lazy"></span><p class="mini-say__bubble"><b>サニー先生</b>休んだ日は、<wbr><strong>1日単位で<wbr>無料で<wbr>振り<wbr>替えられる</strong>。<wbr>子どもの<wbr>発熱が<wbr>あっても、<wbr>取り返しやすいしくみだね。<wbr></p></div>
-      <div class="mini-say mini-say--moyan"><span class="mini-say__avatar" aria-hidden="true"><img src="../../img/parts/07_moyan_school_hat_crying.webp" alt="" width="44" height="44" loading="lazy"></span><p class="mini-say__bubble"><b>モヤン</b>AIの<wbr>ドリルが<wbr><strong>1,800問以上</strong>……！<wbr> 学科の<wbr>練習にも<wbr>なるね。<wbr></p></div>
+      <div class="mini-say mini-say--moyan"><span class="mini-say__avatar" aria-hidden="true"><img src="../../img/parts/07_moyan_school_hat_crying.webp" alt="" width="44" height="44" loading="lazy"></span><p class="mini-say__bubble"><b>モヤン</b>AIの<wbr>ドリルが<wbr><strong><wbr><span style="white-space:nowrap">1,800</span>問以上</strong>……！<wbr> 学科の<wbr>練習にも<wbr>なるね。<wbr></p></div>
       
     </div>
   </section>
@@ -266,7 +272,7 @@ h1,h2,h3,h4,h5,.site-logo__ja,a.button,.picnic-button,.map-guide__go,.kc__go,.ex
       <details class="gk-qa"><summary><span class="gk-qa__q" aria-hidden="true">Q</span><span>給付金は<wbr>使えますか？<wbr></span></summary><div class="gk-qa__a"><span class="gk-qa__mark" aria-hidden="true">A</span><p>専門実践教育訓練給付制度の<wbr>指定講座で、<wbr>最大80%との<wbr>記載が<wbr>あります。<wbr>使えるかどうかは、<wbr>雇用保険の<wbr>加入期間などの<wbr>条件に<wbr>よります。<wbr></p></div></details>
       <details class="gk-qa"><summary><span class="gk-qa__q" aria-hidden="true">Q</span><span>どんな<wbr>受け方が<wbr>できますか？<wbr></span></summary><div class="gk-qa__a"><span class="gk-qa__mark" aria-hidden="true">A</span><p>通学、<wbr>オンライン(Zoom)、<wbr>通信から<wbr>選べます。<wbr>期間は<wbr>最短3か月です。<wbr></p></div></details>
       <details class="gk-qa"><summary><span class="gk-qa__q" aria-hidden="true">Q</span><span>休んだ<wbr>ときは、<wbr>どうなりますか？<wbr></span></summary><div class="gk-qa__a"><span class="gk-qa__mark" aria-hidden="true">A</span><p>無料の<wbr>振替制度が<wbr>あり、<wbr>1日単位で<wbr>振り<wbr>替えられます<wbr>(一定の<wbr>基準あり)。<wbr></p></div></details>
-      <details class="gk-qa"><summary><span class="gk-qa__q" aria-hidden="true">Q</span><span>試験対策は<wbr>ありますか？<wbr></span></summary><div class="gk-qa__a"><span class="gk-qa__mark" aria-hidden="true">A</span><p>あります。<wbr>学科・論述・面接の<wbr>対策が<wbr>あり、<wbr>AIを<wbr>使った<wbr>ドリルが<wbr>1,800問以上<wbr>あります。<wbr></p></div></details>
+      <details class="gk-qa"><summary><span class="gk-qa__q" aria-hidden="true">Q</span><span>試験対策は<wbr>ありますか？<wbr></span></summary><div class="gk-qa__a"><span class="gk-qa__mark" aria-hidden="true">A</span><p>あります。<wbr>学科・論述・面接の<wbr>対策が<wbr>あり、<wbr>AIを<wbr>使った<wbr>ドリルが<wbr><wbr><span style="white-space:nowrap">1,800</span>問以上<wbr>あります。<wbr></p></div></details>
     </div>
   </section>
 
