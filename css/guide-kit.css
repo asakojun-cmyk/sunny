@@ -399,3 +399,14 @@ body .gk-circle .gk-circle__yen{height:var(--gk-yen-h)!important;margin:0!import
 /* 11/28 320〜359は丸が小さいので、行と余白を詰めて、説明と「くわしく」が重ならないようにする */
 @media (max-width:359px){body .gk .gk-circle,body .gk-circle{row-gap:1px!important;--gk-yen-h:1.6rem;padding-top:6px!important;padding-bottom:6px!important}body .gk-circle__memo{line-height:1.4!important;min-height:3lh}body .gk-circle__go{margin-top:1px!important}body .gk-circles:has(.gk-circle__name) .gk-circle{--gk-nm:.95rem}}
 
+/* 2026-11-29 iPhoneで数字が1文字ずつ折り返すのを止める */
+.gk-sugo .gk-sugo__pct, .gk-nums__row .num { white-space: nowrap; }
+@media (max-width: 760px) {
+  .gk-nums__row { grid-template-columns: minmax(0, 1fr) 84px 118px; }
+  .gk-nums__row .is-key { font-size: 1.1875rem; }
+}
+@media (max-width: 360px) {
+  .gk-nums__row { grid-template-columns: minmax(0, 1fr) 72px 88px; gap: 4px; padding: 12px 8px; }
+  .gk-nums__row .num { font-size: .8125rem; }
+  .gk-nums__row .is-key { font-size: .9375rem; }
+}
