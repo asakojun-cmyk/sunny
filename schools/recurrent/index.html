@@ -259,5 +259,6 @@ var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInters
 function step(d){var w=c?c.getBoundingClientRect().width+28:500;s.scrollBy({left:d*w,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
 document.querySelector('.varr.prev').addEventListener('click',function(){step(-1)});document.querySelector('.varr.next').addEventListener('click',function(){step(1)});})();
 </script>
+<script src="../../js/reveal.js?v=2026.1130" defer></script>
 </body>
 </html>

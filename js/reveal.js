@@ -107,6 +107,53 @@
   } catch (x) {}
 })();
 
+/* 2026-11-30 説明会の予約先・相談の入口が押されたら記録する（GA4のキーイベント）
+   - setsumeikai_click：学校の説明会の予約先。予約先の住所が変わったら KAI を直す
+   - soudan_click：相談の入口。いまはお問い合わせフォーム。入口が増えたら、そのリンクに data-soudan="名前" を付ける
+   - renshukai_apply：練習会の申込みボタンに data-ev="renshukai_apply" を付ける（上の data-ev のしくみで届く）
+   数えるのは押した回数。予約や申込みの完了は外のサイトなので分からない */
+(function () {
+  "use strict";
+  var KAI = [
+    ["chiiki", "careerjp.work/cc1/setsumeikai"],
+    ["jaico", "jaico.cc/index.php#top_info"],
+    ["lec", "lec-jp.com/caricon/event/guidance"],
+    ["manpower", "nipponmanpower.co.jp/cc/briefing_session"],
+    ["gcdf", "career-npo.org/GCDF/GCDF/lp/index.html#form"],
+    ["recurrent", "recurrent.co.jp/cc/kcc/seminar"],
+    ["cmca", "cmcajapan.com/lp/setsumeikai"]
+  ];
+  /* 行き先の住所に「説明会」が出ないボタンは、名前で見分ける */
+  var KAI_EV = {
+    "school_chiiki_kai_setsumeikai": "chiiki",
+    "end_cta_nippon-manpower": "manpower"
+  };
+  document.addEventListener(
+    "click",
+    function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a || typeof window.gtag !== "function") return;
+      var url = a.href;
+      try { url = decodeURIComponent(url); } catch (x) {}
+      var ev = a.getAttribute("data-ev") || "";
+      var school = KAI_EV[ev] || "";
+      for (var i = 0; !school && i < KAI.length; i++) if (url.indexOf(KAI[i][1]) > -1) school = KAI[i][0];
+      var params = {
+        link_text: (a.textContent || "").replace(/\s+/g, "").slice(0, 40),
+        page_path: location.pathname
+      };
+      if (school) {
+        params.school = school;
+        window.gtag("event", "setsumeikai_click", params);
+      } else if (a.hasAttribute("data-soudan") || url.indexOf("1FAIpQLSeKyW7GeirOe7QfJtbIKSCVneK-4PTGskgJqDq4mdwph8NuJA") > -1) {
+        params.entry = a.getAttribute("data-soudan") || "form";
+        window.gtag("event", "soudan_click", params);
+      }
+    },
+    true
+  );
+})();
+
 /* スクロールで要素がふわっと現れる演出(reduced-motion 設定時は無効) */
 (function () {
   "use strict";
