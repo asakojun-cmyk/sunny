@@ -1,0 +1,339 @@
+/* 理論家ページの組み直し 2026-11-29（ロジャーズの見本を、理論家で共通に）。
+   HTML の差しかえは scripts/ippen_theorist_kumi.py（人ごとのデータは scripts/ippen_theorist_data.json）。
+   軸：中身の幅952（本文704＋間32＋右の目次216）。上の段は中央の1列（説明の箱は720）。
+   段の間：PC104・スマホ68／見出しと中身28／箱の間16／箱の内側24／会話の絵の列72＋間16
+   幅の切れ目：900以上＝PC／761〜899＝目次は右のまま／760以下＝スマホ
+   目次：1本文の台／2会話／3箱／4箱の見出し／5似顔絵のくらべ／6 1問1答／7下の段と右の列／8上の段／9スマホ */
+
+/* ===== 1. 本文の台 ===== */
+body.kata #main .zmain{min-width:0}
+body.kata #main .zs>*,body.kata #main .zmain .term-formal,body.kata #main .term-formal__box{max-width:none}
+body.kata #main :is(.zmain,.zhead) :is(p,li,dd,.term-prose,.era,.sb,.adv){max-width:none}
+/* 段の見出しは左 */
+body.kata #main :is(.zs,#tsugi,.x-exit) :is(h2,.eye,.tt){text-align:left}
+body.kata #main .zs .eye,body.kata #main #tsugi .eye{margin:0 0 8px;padding:0}
+body.kata #main .zs h2,body.kata #main #tsugi h2{margin:0 0 28px;padding:0;justify-content:flex-start}
+body.kata #main .zs h3{margin-top:44px;margin-bottom:16px}
+@media (min-width:900px){
+  body.kata #main .zbody{padding:0}
+  body.kata #main .zbody>.w.zgrid.zgrid{max-width:1000px;margin:0 auto;padding-left:24px;padding-right:24px;box-sizing:border-box;grid-template-columns:minmax(0,1fr) 216px!important;gap:0 32px!important}
+  body.kata #main .zbody .zs,body.kata #main .zbody .zs:first-child{padding:104px 0 0;margin:0}
+  body.kata #main #tsugi{margin-top:104px}
+}
+@media (min-width:761px) and (max-width:899px){
+  body.kata #main .zbody>.w.zgrid{grid-template-columns:minmax(0,1fr) 210px!important;gap:0 32px}
+  body.kata #main .zbody>.w.zgrid>.rail{grid-column:2;grid-row:1}
+  body.kata #main .zbody>.w.zgrid>.zmain{grid-column:1;grid-row:1}
+}
+/* 文は箱の端まで。PCは言葉の切れ目で折る */
+body.kata #main .one2 .sb p,body.kata #main .ladder .term-prose p{text-wrap:wrap;text-wrap-style:auto}
+@media (min-width:761px){body.kata #main :is(.one2 .sb p,.hito1 p){word-break:keep-all;overflow-wrap:anywhere}}
+
+/* ===== 2. 会話：絵の列72・間16。どの吹き出しも同じ軸 ===== */
+body.kata #main .pis{gap:16px;margin:0 0 44px}
+body.kata #main .pis .pi{grid-template-columns:72px minmax(0,1fr);gap:16px}
+body.kata #main .pis .pi>img{width:72px}
+body.kata #main .pis .pi .nf{width:64px;height:64px;justify-self:center}
+body.kata #main .pis .pi p{padding:20px 24px}
+body.kata #main .one2{margin:0 0 44px}
+body.kata #main .one2 .sun2{display:grid;grid-template-columns:72px minmax(0,1fr)!important;gap:16px!important;margin:0;align-items:center}
+body.kata #main .one2 .sun2 img{width:72px!important}
+body.kata #main .one2 .sb{margin:0;max-width:none;width:auto;padding:20px 24px}
+body.kata #main .pair{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:24px 0 0}
+body.kata #main .pair>:is(.pm,.ps){display:grid!important;gap:16px;align-items:center;width:auto;max-width:none;margin:0;padding-left:0;padding-right:0;justify-self:stretch}
+body.kata #main .pair>.ps{grid-template-columns:72px minmax(0,1fr)!important}
+body.kata #main .pair>.pm{grid-template-columns:minmax(0,1fr) 72px!important;padding-left:88px}
+body.kata #main .pair>:is(.pm,.ps)>img{width:72px!important;height:auto;position:static;margin:0;transform:none}
+body.kata #main .pair>:is(.pm,.ps)>:is(p,.adv){width:auto;max-width:none;margin:0;justify-self:stretch}
+body.kata #main .pair>.ps>.adv{padding:20px 24px}
+
+/* ===== 3. 箱：内側24で、字の始まりをそろえる ===== */
+body.kata #main .term-formal.kwbox{margin:0;padding:0;border:0;background:none}
+body.kata #main .term-formal__box{margin:0;padding:0;border:0;background:none;box-shadow:none}
+body.kata #main .term-formal__box dl{display:grid;gap:16px;margin:0}
+body.kata #main .term-formal__box dl>div{display:grid;grid-template-columns:minmax(0,1fr) 224px;grid-template-rows:auto 1fr;column-gap:24px;row-gap:0;align-items:start;padding:24px;border-radius:20px;margin:0}
+body.kata #main .term-formal__box dl>div>dt{grid-column:1;grid-row:1}
+body.kata #main .term-formal__box dl>div>dd{grid-column:1;grid-row:2;margin:0}
+body.kata #main .term-formal__box dl>div>.mfig{grid-column:2;grid-row:1/3;align-self:stretch}
+@media (min-width:761px) and (max-width:899px){body.kata #main .term-formal__box dl>div{grid-template-columns:minmax(0,1fr) 160px}}
+/* 絵がない言葉の箱は、字を右の端まで */
+body.kata #main .term-formal__box dl>div:not(:has(.mfig)){grid-template-columns:minmax(0,1fr)}
+/* 仮の絵（置き場所と大きさの見本） */
+body.kata #main .mfig{position:relative;margin:0;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:16px;min-height:168px;padding:12px}
+body.kata #main .mfig img{display:block;width:100%;height:auto;max-height:180px;object-fit:contain}
+body.kata #main .mfig1 img{max-width:240px}
+body.kata #main .mfig2 img{max-width:192px}
+body.kata #main .mfig3 img{max-width:180px}
+body.kata #main .ladder{gap:16px}
+body.kata #main .ladder .lr{grid-template-columns:minmax(0,1fr);gap:0;padding:24px;border-radius:20px}
+body.kata #main .chk3{gap:16px;margin:0;padding:0}
+body.kata #main .chk3 li{padding:20px 24px 20px 56px}
+body.kata #main .chk3 li::before{left:24px;top:25px}
+body.kata #main :is(.pastq,.author2){padding:20px 24px}
+
+/* ===== 4. 箱の見出し：どの箱も同じ型（黄色の丸・太字・下に点線） ===== */
+body.kata #main#main :is(.ladder .lt,.term-formal__box dl>div>dt,.exam-advice .adv .who2,.zh-card .hito1 .who,.nr-tsunagari .nr-midashi,.one2 .lt2,.cmp .cn small,.author2 .an){font-size:18px!important;font-weight:700!important;line-height:1.6!important;color:#2E4A78!important;letter-spacing:.04em!important}
+body.kata #main#main :is(.ladder .lt,.term-formal__box dl>div>dt,.exam-advice .adv .who2,.zh-card .hito1 .who,.nr-tsunagari .nr-midashi){display:block!important;margin:0 0 12px!important;padding:0 0 8px!important;border:0!important;border-bottom:2px dotted #B9CBE3!important;border-radius:0!important;box-shadow:none!important;text-align:left!important;
+  background:radial-gradient(circle 5.5px at 6px .8em,#FDD54F 96%,transparent) no-repeat!important;text-indent:0}
+/* 黄色の丸の場所（1行目の頭だけ空ける） */
+body.kata #main#main :is(.ladder .lt,.term-formal__box dl>div>dt,.exam-advice .adv .who2,.zh-card .hito1 .who,.nr-tsunagari .nr-midashi,.one2 .lt2)::before{content:""!important;display:inline-block!important;position:static!important;width:20px!important;height:1px!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;transform:none!important}
+/* 箱の外にある見出しは、線なし */
+body.kata #main#main .one2 .lt2{margin:0 0 12px;text-align:left;background:radial-gradient(circle 5.5px at 6px .8em,#FDD54F 96%,transparent) no-repeat}
+body.kata #main#main .author2 .an{margin:0;padding:0 0 8px;border-bottom:2px dotted #B9CBE3}
+
+/* ===== 5. 混同しやすい理論家：絵と見出し（名前まで）は中央、説明は左 ===== */
+body.kata #main .term-similar{margin:0}
+body.kata #main .term-similar .note2{margin:16px 0 0}
+/* 「もっと」の段にある人は、下の「押すと開きます」との間を44 */
+body.kata #main #motto .term-similar{margin:0 0 44px}
+body.kata #main#main #motto .term-similar h3{margin-top:0}
+body.kata #main .cmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:0;align-items:stretch}
+body.kata #main#main .cmp .cc{display:flex!important;flex-direction:column;align-items:center;gap:0!important;padding:24px;margin:0}
+body.kata #main .cmp .cc .mface{display:block;width:128px;height:128px;margin:0 0 16px}
+body.kata #main .cmp .cc .mface img{width:100%;height:100%;object-fit:cover}
+body.kata #main .cmp .cc .mface.ini{display:grid;place-items:center;font-size:40px}
+body.kata #main#main .cmp .cc :is(.cn,dt){align-self:stretch;margin:0 0 12px!important;padding:0 0 12px!important;border-bottom:2px dotted #B9CBE3;text-align:center!important;font-size:16.5px;font-weight:700;line-height:1.6}
+body.kata #main#main .cmp .cc .cn small,body.kata #main#main .term-similar .cmp .cmp-dl dt::before{display:block;width:max-content;max-width:100%;margin:0 auto 4px;padding-left:20px;background:radial-gradient(circle 5.5px at 6px .8em,#FDD54F 96%,transparent) no-repeat}
+body.kata #main#main .term-similar .cmp .cmp-dl dt::before{font-size:18px;font-weight:700;line-height:1.6;color:#2E4A78;letter-spacing:.04em}
+body.kata #main#main .cmp .cc :is(.d,dd){align-self:stretch;margin:0;text-align:left!important}
+
+/* ===== 6. 1問1答：白い箱はなし・○×は中央 ===== */
+body.kata #main .more2 .mh{text-align:left;margin:-16px 0 12px}
+body.kata #main .more2 .in{padding-left:0;padding-right:0}
+body.kata #main#main .more2 details>summary{display:flex!important;flex-wrap:wrap;align-items:center;gap:4px 16px;position:relative;padding-left:0;padding-right:40px}
+body.kata #main .more2 details>summary::after{position:absolute;right:8px}
+body.kata #main .more2 details>summary small{width:auto!important;min-width:0;max-width:none;flex:0 1 auto;margin:0;text-align:left;grid-column:auto}
+body.kata #main .qz-steps{margin:0;padding:24px}
+body.kata #main#main .qz-steps .quiz-box{background:none;border:0;box-shadow:none;border-radius:0;margin:20px 0 0;padding:0}
+body.kata #main#main .quiz-box__actions{justify-content:center;margin-top:24px}
+body.kata #main#main .qz-steps .qz-nav{justify-content:center;margin-top:20px}
+body.kata #main#main .qz-steps .qz-next{margin-left:0}
+
+/* ===== 7. 下の段と右の列 ===== */
+body.kata #main .pn{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+body.kata #main section.sec2.gara>.w{max-width:1000px;padding-left:24px;padding-right:24px}
+body.kata #main .next3{margin:0;gap:16px}
+body.kata #main .ncard{text-align:left;align-items:flex-start;justify-content:center;padding:24px;background:#fff}
+body.kata #main .x-exit>.w{max-width:1000px;padding:0 24px}
+body.kata #main .x-exit .tt{margin:0 0 12px}
+body.kata #main .x-exit .in2.one{max-width:none;margin:0;grid-template-columns:minmax(0,1fr);justify-content:start}
+body.kata #main .x-ex{grid-template-columns:72px minmax(0,1fr);column-gap:16px;padding:20px 24px}
+body.kata #main .x-ex img{width:72px;height:72px}
+body.kata #main .rail-x,body.kata #main .rail .rs{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+body.kata #main .rail button.go.go[data-rs-print]{width:100%;margin-top:16px}
+body.kata #main .rail .rail-x .tx.tx{margin-top:24px;padding-top:24px}
+body.kata #main .rail .rail-x .tx.tx img{width:100%!important;box-sizing:border-box;max-width:100%!important;margin:8px 0 0!important;align-self:flex-start;border-radius:8px;border:1px solid #D5E0EE}
+@media (min-width:900px){
+  body.kata #main .zbody>.w.zgrid>.rail.rail{position:static;max-height:none;overflow:visible;align-self:start;padding:104px 0 0;top:auto}
+  body.kata #main .x-exit{padding:0 0 64px}
+  body.kata #main .nxt>.w{max-width:1000px;padding-left:24px;padding-right:24px}
+}
+/* 右の列は、画面の高さに丸ごと入るときだけ付いてくる（途中で切れないように） */
+@media (min-width:900px) and (min-height:1220px){
+  body.kata #main .zbody>.w.zgrid>.rail.rail{position:sticky;top:-88px}
+}
+
+/* ===== 8. 上の段（丘と芝生・移動図書館の絵 → 似顔絵 → 説明 → つながり → 音声 → 一覧に戻る） ===== */
+body.kata #main#main .zhead.x-uhero .zh{display:flex!important;flex-direction:column;align-items:stretch;gap:0!important;width:100%!important;max-width:100%!important;margin:0!important}
+body.kata #main#main .zhead.x-uhero .zh>.zh-l{display:contents!important}
+body.kata #main#main .zhead.x-uhero .zh>.zh-l>.x-step-tag{order:0;align-self:flex-start;margin:0}
+body.kata #main#main .zhead.x-uhero .zh .zh-card{order:1;display:flex!important;flex-direction:column;align-items:center;width:100%;box-sizing:border-box;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+body.kata #main#main .zhead.x-uhero .zh>.x-jugyo{order:2;width:100%;max-width:none!important;margin:24px 0 0!important}
+body.kata #main#main .zhead.x-uhero .zh>.zh-l>.nr-modoru{order:3;align-self:center;margin:20px 0 0!important;padding:0;text-align:center!important}
+body.kata #main#main .nr-modoru a{display:inline-block;padding:10px 4px;font-size:15px;font-weight:700;color:var(--link);text-decoration:underline;text-underline-offset:5px}
+
+/* 出題の多さ（赤い文字だけ）→ 似顔絵 → 番号と名前 */
+body.kata #main#main .zhead .zh-card>.zh-tags{order:-2;display:flex;justify-content:center;width:100%;margin:0 0 20px!important;padding:0}
+body.kata #main#main .zhead .zh-card>.zh-tags li{background:none!important;border:0!important;border-radius:0;box-shadow:none!important;padding:0!important;margin:0;color:#C4302B!important;font-weight:700;font-size:16px}
+body.kata #main#main .zhead .zh-card>.zh-tags li *{color:#C4302B}
+body.kata #main#main .zhead .zh-card>.pc.pc-r{display:flex!important;flex-direction:column;align-items:center;gap:12px;width:100%;margin:0}
+body.kata #main#main .zhead .pc-r .pc-face{order:-1;width:220px;height:220px;max-width:100%;margin:0;display:flex;align-items:center;justify-content:center}
+body.kata #main#main .zhead .pc-r .nf-hero{width:204px;height:204px;border-color:#fff!important;box-shadow:0 0 0 8px #fff,0 6px 16px rgba(46,74,120,.12)}
+body.kata #main#main .zhead .pc-r .nf-hero img{width:100%;height:100%;max-width:none;object-fit:contain}
+/* 似顔絵の地の色は、系統ごと（css/kata-shiken-plus.css） */
+body.kata #main#main .zhead .pc-r .pc-t{display:flex!important;flex-direction:column;align-items:center;width:100%;text-align:center}
+body.kata #main#main .zhead .pc-r .pc-t>*{margin:0;text-align:center!important;align-self:center!important}
+body.kata #main#main .zhead .pc-r .zh-no{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:0 0 8px}
+
+/* 説明：幅720の1列 */
+body.kata #main#main .zhead .zh-card>:is(.hito1,.pc-facts,.era-note,.era,.nr-tsunagari,.frule){width:100%;max-width:720px;box-sizing:border-box;align-self:center}
+body.kata #main#main .zhead .zh-card>.hito1{margin:24px 0 0}
+body.kata #main#main .zhead .zh-card>.pc-facts{margin:24px 0 0;text-align:center!important}
+body.kata #main#main .zhead .zh-card>.era-note{margin:0;text-align:center}
+body.kata #main#main .zhead .zh-card>.era{margin:20px 0 0;padding-top:20px}
+body.kata #main#main .zhead .zh-card .era p{margin:0;text-wrap:wrap;text-wrap-style:auto}
+@media (max-width:760px){body.kata #main#main .zhead .zh-card .era br.nr-br{display:none}}
+body.kata #main#main .zhead .zh-card .hito1 p{text-wrap:wrap;text-wrap-style:auto}
+body.kata #main#main .zhead .zh-card>.frule{margin:16px 0 0;text-align:center}
+
+/* つながりの箱：左＝受けついだ元（矢印）／まん中＝この人／右＝与えた先（矢印）。くらべて出る人は点線で、少ない側へ */
+body.kata #main#main .zhead .zh-card>.nr-tsunagari{margin-top:24px;padding:24px;border-radius:20px;background:#fff;text-align:left}
+body.kata #main#main .nr-tsunagari .nr-bun{margin:0 0 20px;font-size:15px;line-height:1.95;text-align:left;text-wrap:wrap;text-wrap-style:auto}
+body.kata #main .nr-zu{display:grid;grid-template-columns:minmax(0,1fr) 128px minmax(0,1fr);row-gap:16px;margin:0;padding:0;list-style:none}
+body.kata #main .nr-zu.nr-gyo2{grid-template-rows:auto auto}
+body.kata #main .nr-zu.nr-gyo3{grid-template-rows:auto auto auto}
+body.kata #main .nr-zu.nr-gyo4{grid-template-rows:auto auto auto auto}
+body.kata #main .nr-zu>li{display:flex;align-items:center;min-width:0;margin:0;padding:0}
+body.kata #main .nr-zu>li::before,body.kata #main .nr-zu>li::after{content:none}
+body.kata #main .nr-zu>.nr-naka{grid-column:2;grid-row:1/-1;flex-direction:column;justify-content:center;gap:8px;border-radius:16px;background:#E6F1FB;padding:12px 4px}
+body.kata #main .nr-zu>.nr-migi{grid-column:3}
+body.kata #main .nr-zu>.nr-hidari{grid-column:1;flex-direction:row-reverse}
+body.kata #main .nr-r1{grid-row:1}
+body.kata #main .nr-r2{grid-row:2}
+body.kata #main .nr-r3{grid-row:3}
+body.kata #main .nr-r4{grid-row:4}
+/* 片側だけのときは、図を中央に寄せる */
+body.kata #main .nr-zu.nr-gyo1>.nr-naka{grid-row:1}
+@media (min-width:761px){
+  body.kata #main .nr-zu.nr-kata{justify-content:center}
+  body.kata #main .nr-zu.nr-kata-hidari{grid-template-columns:minmax(0,320px) 128px}
+  body.kata #main .nr-zu.nr-kata-migi{grid-template-columns:128px minmax(0,320px)}
+  body.kata #main .nr-zu.nr-kata-migi>.nr-naka{grid-column:1}
+  body.kata #main .nr-zu.nr-kata-migi>.nr-migi{grid-column:2}
+}
+body.kata #main .nr-sen{position:relative;flex:1 1 auto;min-width:96px;align-self:stretch;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;line-height:1.4;color:#566E93;text-align:center}
+body.kata #main .nr-sen>span{position:absolute;left:0;right:0;bottom:calc(50% + 6px)}
+body.kata #main .nr-sen::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid #6F93C4;margin-top:-1px}
+body.kata #main .nr-migi .nr-sen{margin-right:8px}
+body.kata #main .nr-hidari .nr-sen{margin-left:8px}
+body.kata #main .nr-yaji .nr-sen::before{right:6px}
+body.kata #main .nr-yaji .nr-sen::after{content:"";position:absolute;right:0;top:50%;margin-top:-6px;border-left:9px solid #6F93C4;border-top:6px solid transparent;border-bottom:6px solid transparent}
+body.kata #main .nr-taihi .nr-sen::before{border-top-style:dashed}
+body.kata #main .nr-hito{flex:0 0 120px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:700;line-height:1.5;text-align:center}
+body.kata #main#main .nr-zu .nr-hito .nf,body.kata #main#main .nr-zu .nr-naka .nf,body.kata #main .nr-maru{display:flex;align-items:center;justify-content:center;width:64px;height:64px;margin:0;border:3px solid #fff;border-radius:50%;box-sizing:border-box;overflow:hidden;box-shadow:none}
+body.kata #main#main .nr-zu .nr-naka .nf{width:96px;height:96px}
+body.kata #main .nr-zu .nf img{width:100%;height:100%;object-fit:cover}
+body.kata #main .nr-maru{background:#EEF4D6;border-color:#EEF4D6;font-size:16px;color:#2E4A78}
+body.kata #main .nr-naka b{font-size:14px;line-height:1.5;text-align:center;word-break:keep-all;overflow-wrap:anywhere}
+
+/* 音声：ボタンは中央。小さい はやさ と声の名前だけ */
+body.kata #main#main .zhead .x-jugyo .lesson{display:block!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0;width:100%;max-width:none}
+body.kata #main#main .zhead .x-jugyo .lesson :is(p,div,span){max-width:none}
+body.kata #main#main .zhead .x-jugyo .lesson :is(.lesson__who,.lesson__title,.lesson__lead){display:none!important}
+body.kata #main#main .zhead .x-jugyo .lesson__body{display:flex!important;flex-direction:column;align-items:center;gap:8px;width:100%}
+body.kata #main#main .zhead .x-jugyo .lesson__controls{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:8px 16px;width:100%;margin:0}
+body.kata #main#main .zhead .x-jugyo .lesson__controls>*{grid-column:1/-1;justify-self:center}
+body.kata #main#main .zhead .x-jugyo .lesson__controls>.lesson__play{grid-column:2;grid-row:1;white-space:nowrap}
+body.kata #main#main .zhead .x-jugyo .lesson__controls>.lesson__speed{grid-column:3;grid-row:1;justify-self:start;white-space:nowrap}
+body.kata #main#main .zhead .x-jugyo .lesson .lesson__body>.lesson__seek{width:100%;max-width:560px;box-sizing:border-box}
+body.kata #main#main .zhead .x-jugyo .lesson__credit{margin:0;align-self:center!important;text-align:center!important;font-size:11.5px}
+/* 「つぎは…自動で進む」は、聞きはじめてから出す */
+html:not(.lesson-on) body.kata #main#main .zhead .x-jugyo .lesson__next{display:none}
+body.kata #main#main .zhead .x-jugyo .lesson__next{margin:0;text-align:center!important}
+
+/* 丘と芝生・右上の移動図書館。緑の下の端は丘の曲線 */
+@media (min-width:900px){
+  body.kata #main#main .zhead.x-uhero{--aw:min(640px,calc(50vw - 184px));--y:calc(var(--aw) * .4 - 6px);position:relative;overflow:hidden;min-height:0;padding:16px 0 96px!important;
+    background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201000%2070%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%23fff%27%20d%3D%27M0%2022%20C180%2058%20380%2062%20560%2042%20C740%2022%20880%2018%201000%2034%20L1000%2071%20L0%2071%20Z%27/%3E%3C/svg%3E") left bottom -1px/100% 70px no-repeat,linear-gradient(180deg,#fff calc(var(--y) + 40px),#EEF4D6 calc(var(--y) + 40px))!important}
+  body.kata #main#main .zhead.x-uhero::before{content:"";position:absolute;z-index:1;left:calc(50% + 172px);top:calc(12px - var(--aw) * .216);width:var(--aw);height:calc(var(--aw) * .5628);background:url("../img/kata/hero_library.webp") center/contain no-repeat;-webkit-mask-image:radial-gradient(ellipse 54% 62% at 50% 62%,#000 74%,transparent 100%);mask-image:radial-gradient(ellipse 54% 62% at 50% 62%,#000 74%,transparent 100%)}
+  body.kata #main#main .zhead.x-uhero::after{content:""!important;display:block;position:absolute;z-index:0;left:0;right:0;bottom:auto;top:calc(var(--y) - 112px);height:170px;transform:none;
+    background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201000%20170%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%23EEF4D6%27%20d%3D%27M0%2078%20C220%2068%20430%2030%20660%2018%20C800%2011%20920%2012%201000%2018%20L1000%20170%20L0%20170%20Z%27/%3E%3C/svg%3E") left top/100% 170px no-repeat!important}
+  body.kata #main#main .zhead.x-uhero>.w{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding-left:24px;padding-right:24px;box-sizing:border-box}
+  body.kata #main#main .zhead.x-uhero .zh .zh-card{margin-top:calc(var(--y) - 44px);padding:0 32px!important}
+  body.kata #main#main .zhead.x-uhero .zh>.x-jugyo{margin-top:32px!important}
+  body.kata #main#main .zhead .x-jugyo .lesson__controls :is(.lesson__play,.lesson__speed){height:56px;box-sizing:border-box}
+}
+@media (max-width:899px){
+  body.kata #main#main .zhead.x-uhero{padding-bottom:172px!important;
+    background:url("../img/kata/hero_library.webp") 60% calc(100% - 20px)/100% auto no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201000%2070%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%23fff%27%20d%3D%27M0%2022%20C180%2058%20380%2062%20560%2042%20C740%2022%20880%2018%201000%2034%20L1000%2071%20L0%2071%20Z%27/%3E%3C/svg%3E") left bottom -1px/100% 40px no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201000%20170%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%23EEF4D6%27%20d%3D%27M0%2078%20C220%2068%20430%2030%20660%2018%20C800%2011%20920%2012%201000%2018%20L1000%20170%20L0%20170%20Z%27/%3E%3C/svg%3E") left 22px/100% 64px no-repeat,linear-gradient(180deg,#fff 85px,#EEF4D6 85px)!important}
+}
+
+/* ===== 9. スマホ：左そろえで、箱の端まで字を入れて折り返す ===== */
+@media (max-width:760px){
+  body.kata #main#main :is(p,li,dd,summary),
+  body.kata #main#main :is(p,li,dd,summary) :is(a,span,small,strong,b,label){word-break:normal!important;overflow-wrap:anywhere!important;text-wrap:wrap!important;text-wrap-style:auto!important}
+  body.kata #main#main :is(p,li,dd,summary){text-align:left!important}
+  body.kata #main#main :is(p,li,dd,summary) wbr{display:none!important}
+  /* 中央と決めた所（見出し・上の段の中央の列・つながりの図） */
+  body.kata #main#main .cmp .cc .cn,body.kata #main#main .zhead .zh-card>.pc-facts,body.kata #main#main .zhead .x-jugyo .lesson__credit,body.kata #main#main .zhead .zh>.zh-l>.nr-modoru,body.kata #main#main .zhead .x-jugyo .lesson__next{text-align:center!important}
+  body.kata #main#main .zhead .zh-card>:is(.era-note,.frule){text-align:left!important}
+  body.kata #main#main .nr-zu>li{text-align:center!important}
+
+  body.kata #main .zbody .zs{padding:68px 0 0}
+  body.kata #main .zbody .zs:first-child{padding:40px 0 0}
+  body.kata #main#main :is(.ladder .lt,.term-formal__box dl>div>dt,.exam-advice .adv .who2,.zh-card .hito1 .who,.nr-tsunagari .nr-midashi,.one2 .lt2,.cmp .cn small,.author2 .an){font-size:17px!important}
+  body.kata #main#main .term-similar .cmp .cmp-dl dt::before{font-size:17px}
+  body.kata #main .term-formal__box dl>div{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;padding:20px 16px}
+  body.kata #main .term-formal__box dl>div>.mfig{grid-column:1;grid-row:3;min-height:150px;margin-top:16px}
+  body.kata #main .cmp{grid-template-columns:minmax(0,1fr)}
+  body.kata #main#main .cmp .cc{padding:20px 16px}
+  body.kata #main .cmp .cc .mface{width:112px;height:112px}
+  body.kata #main .pis .pi{grid-template-columns:48px minmax(0,1fr);gap:8px}
+  body.kata #main .pis .pi>img{width:48px}
+  body.kata #main .pis .pi .nf{width:42px;height:42px}
+  body.kata #main .pis .pi p,body.kata #main .one2 .sb,body.kata #main .pair>.ps>.adv{padding:16px 14px}
+  body.kata #main .one2 .sun2{grid-template-columns:48px minmax(0,1fr)!important;gap:8px!important}
+  body.kata #main .one2 .sun2 img{width:48px!important}
+  body.kata #main .pair>.ps{grid-template-columns:48px minmax(0,1fr)!important;gap:8px}
+  body.kata #main .pair>.pm{grid-template-columns:minmax(0,1fr) 56px!important;gap:8px;padding-left:56px}
+  body.kata #main .pair>.ps>img{width:48px!important}
+  body.kata #main .pair>.pm>img{width:56px!important}
+  body.kata #main .ladder .lr{padding:20px 16px}
+  body.kata #main .chk3 li{padding:16px 16px 16px 46px}
+  body.kata #main .chk3 li::before{left:16px;top:21px}
+  body.kata #main .qz-steps{padding:16px}
+  body.kata #main :is(.pastq,.author2){padding:16px}
+  body.kata #main .pn{grid-template-columns:minmax(0,1fr)}
+  body.kata #main .x-ex{grid-template-columns:56px minmax(0,1fr);padding:16px}
+  body.kata #main .x-ex img{width:56px;height:56px}
+  body.kata #main #tsugi{margin-top:0}
+  body.kata #main section.sec2.gara>.w{margin-left:0;margin-right:0;padding-left:16px;padding-right:16px}
+  body.kata #main .x-exit>.w{padding-left:16px;padding-right:16px}
+
+  body.kata #main#main .zhead .pc-r .pc-face{width:188px;height:188px}
+  body.kata #main#main .zhead .pc-r .nf-hero{width:172px;height:172px}
+  /* 音声：はやさはボタンの下 */
+  body.kata #main#main .zhead .x-jugyo .lesson__controls{display:flex;flex-direction:column;align-items:center}
+  /* つながり：この人を上に、下へ「関係 → 人」を並べる（受けついだ元は、矢印を左向きに） */
+  body.kata #main#main .zhead .zh-card>.nr-tsunagari{padding:20px 16px}
+  body.kata #main .nr-zu{display:flex;flex-direction:column;gap:8px}
+  body.kata #main .nr-zu>.nr-naka{flex-direction:row;gap:12px}
+  body.kata #main#main .nr-zu .nr-naka .nf{width:72px;height:72px}
+  body.kata #main .nr-zu>.nr-hidari{flex-direction:row}
+  body.kata #main .nr-sen{margin:0 8px 0 0!important;min-width:0}
+  body.kata #main .nr-moto .nr-sen::before{left:6px;right:0}
+  body.kata #main .nr-moto .nr-sen::after{left:0;right:auto;border-left:0;border-right:9px solid #6F93C4}
+  body.kata #main .nr-hito{flex:0 0 168px;flex-direction:row;justify-content:flex-start;gap:8px;font-size:12.5px;text-align:left}
+  body.kata #main#main .nr-zu .nr-hito .nf,body.kata #main .nr-maru{flex:0 0 52px;width:52px;height:52px;font-size:14px}
+}
+
+/* ===== 10. 12/1 読者の目の直し ===== */
+body.kata #main .nr-shiken-e{display:none}
+body.kata #quiz{scroll-margin-top:72px}
+@media (max-width:760px){
+  /* 1画面目に「ひとことでいうと」を入れる */
+  body.kata #main#main .zhead .zh-card>.zh-tags{margin:0 0 6px!important}
+  body.kata #main#main .zhead .pc-r .pc-face{width:104px;height:104px}
+  body.kata #main#main .zhead .pc-r .nf-hero{width:92px;height:92px;box-shadow:0 0 0 5px #fff,0 4px 10px rgba(46,74,120,.12)}
+  body.kata #main#main .zhead .pc-r{gap:6px}
+  body.kata #main#main .zhead .pc-r .zh-no{margin:0 0 2px}
+  body.kata #main#main .zhead .zh-card>.hito1{margin:10px 0 0}
+  body.kata #main .nr-shiken-e{display:block;order:0;margin:8px 0 0;text-align:center!important}
+  body.kata #main .nr-shiken-e a{display:inline-block;padding:8px 4px;font-size:15px;font-weight:700;color:var(--link);text-decoration:underline;text-underline-offset:5px}
+  /* つながり：人 → 「と混同しやすい」「から受けつぐ」の順に読む（線と矢印は出さない） */
+  body.kata #main#main .nr-zu>li:not(.nr-naka){flex-direction:row-reverse;justify-content:flex-end;gap:10px}
+  body.kata #main#main .nr-zu .nr-sen{flex:1 1 auto;display:block;align-self:center;text-align:left;margin:0!important}
+  body.kata #main#main .nr-zu .nr-sen>span{position:static;display:block;text-align:left}
+  body.kata #main#main .nr-zu .nr-sen::before,body.kata #main#main .nr-zu .nr-sen::after{content:none!important}
+}
+
+/* ===== 11. スマホの頭は横並び ===== */
+@media (max-width:760px){
+  /* 似顔絵を左、番号と名前を右（下のメニューにかくれない高さで「ひとこと」まで入れる） */
+  body.kata #main#main .zhead .zh-card>.pc.pc-r{flex-direction:row;justify-content:center;gap:12px}
+  body.kata #main#main .zhead .pc-r .pc-face{flex:0 0 88px;width:88px;height:88px}
+  body.kata #main#main .zhead .pc-r .nf-hero{width:78px;height:78px}
+  body.kata #main#main .zhead .pc-r .pc-t{width:auto;flex:0 1 auto;min-width:0;align-items:flex-start;text-align:left}
+  body.kata #main#main .zhead .pc-r .pc-t>*{text-align:left!important;align-self:flex-start!important}
+  body.kata #main#main .zhead .pc-r .zh-no{justify-content:flex-start;gap:4px 8px}
+  body.kata #main#main .zhead .zh-card>.hito1{margin:8px 0 0}
+  body.kata #main#main .nr-hito{flex:0 1 auto}
+}
+
+/* 12. 12/1 図解（ippen_zu.py） */
+body.kata .nr-fig{margin:4px auto 16px;max-width:460px;width:100%;box-sizing:border-box;background:none;border:0;padding:0}
+body.kata .nr-fig svg{display:block;width:100%;height:auto;font-family:inherit;letter-spacing:0}
+body.kata .nr-fig text{letter-spacing:0}
+/* くらべる箱の名前の下の一言（12/1 図と統合） */
+body.kata #main#main .cmp .cc :is(.cn,dt)[data-t]::after{content:attr(data-t);display:block;width:max-content;max-width:100%;margin:8px auto 0;padding:4px 18px;border-radius:999px;background:#fff0bf;font-size:18px;font-weight:700;line-height:1.6;color:#2E4A78;letter-spacing:.04em}
+body.kata #main#main .cmp .cc.me .cn[data-t]::after{background:#dceefa}

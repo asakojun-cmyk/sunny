@@ -1,0 +1,272 @@
+/* 試験の側の新しい型：本番のページを流しこむときに足した見た目（2026-11-20 イワカガミ）。
+   ラフの見た目（css/kata-shiken.css・css/shiken/<型>.css）は変えず、本番の部品（授業の音声が読む class・1問1答など）をそこに合わせる */
+
+/* 見せないが、読み上げる文（授業の音声の文を変えないため） */
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+body.kata .skip-link{position:absolute;left:-9999px;top:0;z-index:100;padding:8px 14px;background:#fff;color:var(--ink)}
+body.kata .skip-link:focus{left:8px;top:8px}
+body.kata main.kmain{display:block;margin:0;padding:0}
+
+body.kata main.kmain{overflow-wrap:break-word;text-wrap-style:pretty}
+/* 開きかっこと次の1字（scripts/ippen_shiken_brk.py の span.ob）：Safari がかっこのあとで折らないように */
+body.kata .ob{white-space:nowrap}
+/* 確認C 4回目：両端そろえ（.sp-j）の文は本番の Safari と同じ折り方に。最後の行の調整（pretty）と、
+   中の見出し・語の keep-all（<style id="brk1122">）が Safari で行を早く折らせ、字の間を広げていたので外す */
+@media (max-width:700px){
+  body.kata .sp-j{text-wrap-style:auto}
+  body.kata .sp-j :is(h1,h2,h3,h4,p,li,dt,dd,a,span,small,strong,b,label){word-break:normal!important;overflow-wrap:normal!important;text-wrap-style:auto}
+}
+
+@media (max-width:700px){
+  body.kata main :is(.sb,.picnic-intro__line p,.chara-guide__bubble,.mini-say__bubble,.line__bubble,.pm p,.ps p,.hsun p,.hmo p,.bub,.qb,
+    .lede,.lede2,.ld,.sub,.x-lede,.x-lead p,.eye,.x-note,.x-listen-line,.obq,.lead3,.dlede,.gl,.gd,.frule,.zh-no,.now,.go,.exam-advice__list li,.zh-ans p).sp-j{text-align:left!important;word-break:keep-all!important;overflow-wrap:break-word!important}
+  body.kata main :is(.sb,.picnic-intro__line p,.chara-guide__bubble,.mini-say__bubble,.line__bubble,.pm p,.ps p,.hsun p,.hmo p,.bub,.qb,
+    .lede,.lede2,.ld,.sub,.x-lede,.x-lead p,.eye,.x-note,.x-listen-line,.obq,.lead3,.dlede,.gl,.gd,.frule,.zh-no,.now,.go,.exam-advice__list li,.zh-ans p).sp-j :is(a,span,small,strong,b,label){word-break:keep-all!important}
+  body.kata main :is(.sb,.picnic-intro__line p,.chara-guide__bubble,.mini-say__bubble,.line__bubble,.pm p,.ps p,.hsun p,.hmo p,.bub,.qb,
+    .lede,.lede2,.ld,.sub,.x-lede,.x-lead p,.eye,.x-note,.x-listen-line,.obq,.lead3,.dlede,.gl,.gd,.frule,.zh-no,.now,.go,.exam-advice__list li,.zh-ans p).sp-j wbr{display:inline!important}
+}
+body.kata .x-listen-b[hidden],body.kata [data-lesson-hint][hidden]{display:none!important}
+
+/* 吹き出しの名前（文の外に出す。読み上げる文は変えない） */
+body.kata [data-who]{padding-top:30px!important}
+body.kata [data-who]::after{content:attr(data-who);position:absolute;left:20px;top:10px;font-size:12px;font-weight:500;line-height:1.4;color:var(--sub);letter-spacing:.1em}
+body.kata .pm p[data-who]{padding-top:28px!important}
+body.kata .pm p[data-who]::after{left:18px;top:8px;font-size:11px}
+body.kata #kotae .sb[data-who]{padding-top:40px!important}
+body.kata #kotae .sb[data-who]::after{left:34px;top:14px}
+@media (max-width:760px){body.kata #kotae .sb[data-who]::after{left:20px}}
+body.kata .chara-guide__bubble strong{font-weight:inherit;background:linear-gradient(transparent 55%,var(--mark,#FFF1C9) 55%)}
+
+/* 意味の3段（ざっくり・たとえ・子育て） */
+body.kata .ladder .lt{display:flex;align-items:flex-start;gap:10px;margin:0;font-size:14.5px;font-weight:700;line-height:1.7}
+body.kata .ladder .term-prose{margin:0;font-size:var(--fs-body);line-height:2}
+body.kata .ladder .term-prose p{margin:0}
+body.kata .ladder .term-prose p+p{margin-top:.6em}
+body.kata .seishiki .term-formal__box{margin:0}
+body.kata .seishiki .term-formal__box>p{margin:0}
+body.kata .seishiki .term-formal__box>p+p{margin-top:.8em}
+body.kata .seishiki strong{font-weight:inherit;background:linear-gradient(transparent 55%,var(--mark,#FFF1C9) 55%)}
+body.kata .term-kakomon{margin-top:16px;padding-top:14px;border-top:1px dashed #D5E0EE;font-size:var(--fs-body);line-height:1.95}
+body.kata .term-kakomon .term-update__label{display:block;font-size:13px;color:var(--sub);letter-spacing:.08em}
+body.kata .term-kakomon ul{margin:4px 0 0;padding-left:1.2em}
+body.kata .term-formal dl{margin:12px 0 0;display:grid;gap:8px}
+body.kata .term-formal dl>div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:10px;font-size:15px;line-height:1.85}
+body.kata .term-formal dt{font-weight:700}
+body.kata .term-formal dd{margin:0}
+@media (max-width:760px){body.kata .term-formal dl>div{grid-template-columns:1fr;gap:2px}}
+
+/* 試験の出かた（サニー先生のアドバイス） */
+body.kata .ps.exam-advice .adv{position:relative;margin:0;padding:16px 22px;border-radius:20px;background:#fff;border:1.5px solid #BFD3EA;font-size:15.5px;line-height:1.85}
+body.kata .ps.exam-advice .who2{margin:0 0 4px;font-size:12px;color:var(--sub);letter-spacing:.1em}
+body.kata .ps.exam-advice .exam-advice__list{margin:0;padding-left:1.2em}
+body.kata .ps.exam-advice .exam-advice__list li+li{margin-top:.5em}
+
+/* 似た言葉（この言葉 ⇔ 似た言葉のカード） */
+body.kata .cmp-dl{display:contents}
+body.kata .cmp .cmp-dl>.cc{display:block}
+body.kata .cmp .cmp-dl dt{display:block;margin:0 0 8px;padding:0;font-weight:700;font-size:16.5px;color:var(--ink)}
+body.kata .cmp .cmp-dl dt::before{content:"似た言葉";display:block;font-weight:500;font-size:12.5px;color:var(--sub);letter-spacing:.1em}
+body.kata .cmp .cmp-dl dd{margin:0;font-size:15px;line-height:1.85}
+body.kata .cmp .cc.me .d{margin:0;font-size:15px;line-height:1.85}
+
+/* 1問1答（js/quiz.js の部品を、ラフの1問ずつのカードに） */
+body.kata .qz-steps{padding:24px 26px 26px;border-radius:24px;background:#E6F1FB}
+body.kata .qz-steps .qz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.kata .qz-steps .qz-dots li.done{background:#BFD3EA}
+body.kata .qz-steps .quiz-box{margin-top:14px;padding:22px 24px;border-radius:20px;background:#fff}
+body.kata .qz-steps.is-steps .quiz-box{display:none}
+body.kata .qz-steps.is-steps .quiz-box.is-now{display:block}
+body.kata .quiz-box__question{margin:0;font-size:calc(var(--fs-body) + 1px);line-height:1.95}
+body.kata .quiz-box__no{display:inline-block;margin-right:8px;font-family:Outfit,sans-serif;color:var(--sub)}
+body.kata .quiz-box__actions{display:flex;gap:16px;justify-content:center;margin-top:18px}
+body.kata .quiz-box__actions button{width:96px;height:64px;border-radius:18px;border:2px solid #BFD3EA;background:#fff;color:var(--ink);font:inherit;font-size:28px;line-height:1;cursor:pointer}
+body.kata .quiz-box__choices{display:grid;gap:10px;margin:16px 0 0}
+body.kata .quiz-box__choices button{display:block;width:100%;padding:12px 16px;border-radius:14px;border:2px solid #BFD3EA;background:#fff;color:var(--ink);font:inherit;font-size:15px;line-height:1.75;text-align:left;cursor:pointer}
+body.kata .quiz-box button:hover{border-color:var(--link)}
+body.kata .quiz-box button:disabled{cursor:default}
+body.kata .quiz-box button.is-correct,body.kata .quiz-box button.is-right{background:#EEF6EA;border-color:#9CC59A}
+body.kata .quiz-box button.is-wrong{background:#FFF1EA;border-color:#E9A58F}
+body.kata .quiz-box__result{margin:14px 0 0;padding:14px 16px;border-radius:14px;background:#F6F8EE;font-size:15px;line-height:1.95}
+body.kata .quiz-score{margin:14px 0 0;font-size:14px;color:var(--sub)}
+body.kata .quiz-score.is-final{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:16px;border-radius:18px;background:#fff;color:var(--ink)}
+body.kata .quiz-score__num{font-size:18px}
+body.kata .quiz-score__sunny{display:inline-flex;align-items:center;gap:8px}
+body.kata .quiz-score__who{display:block;font-size:11px;color:var(--sub)}
+body.kata .quiz-score__retry{padding:8px 18px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+body.kata .qz-steps .qz-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px}
+body.kata .qz-steps .qz-prev{padding:10px 4px;border:0;background:none;color:var(--link);font:inherit;font-size:14px;cursor:pointer}
+body.kata .qz-steps .qz-next{margin-left:auto;padding:12px 26px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+body.kata .qz-steps .qz-next.ready{background:var(--ink);color:#fff}
+body.kata .qz-steps [hidden]{display:none!important}
+@media (max-width:760px){body.kata .qz-steps{padding:18px 14px 20px;margin:0 -4px}body.kata .qz-steps .quiz-box{padding:18px 16px}}
+
+/* 関連・つぎに読む */
+body.kata .pn.one{grid-template-columns:1fr}
+body.kata .rs button.go{display:inline-block;margin-top:10px;padding:0;border:0;background:none;font:inherit;font-weight:700;font-size:14px;color:var(--link);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+body.kata .srcl{margin:6px 0;padding-left:1.2em}
+
+/* そのほかの本番の段（覚え方・ひっかけ・関連する理論家・本棚など）は、白い段の中の小さな箱に */
+body.kata .zx{margin:28px 0 0}
+body.kata .zx>section{padding:20px 22px;border-radius:18px;background:#F6F8EE}
+body.kata .zx .term-section-title{margin:0 0 10px;font-size:17px;font-weight:700;line-height:1.6}
+body.kata .zx p{margin:0 0 .6em;font-size:var(--fs-body);line-height:1.95}
+body.kata .zs-sub{margin-top:8px}
+
+/* 授業のプレーヤー（js/lesson-player.js）を新しい型に：答えの段の下に置く。読んでいる所は黄色 */
+body.kata #kotae .lesson{margin:26px 0 0;border-radius:20px;background:#fff;border:1.5px solid #BFD3EA;box-shadow:none}
+body.kata .is-speaking{background:#FFF1C9!important;box-shadow:0 0 0 6px #FFF1C9!important;border-radius:10px;transition:background .3s,box-shadow .3s}
+
+@media (max-width:760px){html.lesson-on body.kata .lesson-dock{transform:translate(-50%,0);visibility:visible;transition:transform .3s ease}}
+
+body.kata .pm .is-speaking{box-shadow:0 0 0 3px #F4CF57!important}
+body.kata .lesson__play{background:#E8865B;box-shadow:0 2px 0 #D06E45;color:#fff}
+
+/* 11/22 確認C：見出しのあとのピクニック（移動図書館）の絵を小さく。スマホで本文が1画面目に近づくように
+   （絵の上は空が透明なので、下の段の上に少し重なってもよい） */
+body.kata .x-uhero{background-size:min(100%,880px) auto!important;padding-bottom:clamp(140px,27vw,330px)!important}
+body.kata .tlh{background-size:min(100%,880px) auto,100% 100%!important;padding-bottom:clamp(140px,27vw,330px)!important}
+@media (max-width:760px){
+  body.kata .x-uhero{background-size:100% auto!important;padding-bottom:38vw!important}
+  body.kata .tlh{background-size:100% auto,100% 100%!important;padding-bottom:38vw!important}
+}
+
+/* 11/22 確認C：本番の注意書きと書いた人を残す（用語・理論家） */
+body.kata .pastq{margin:16px 0 0;padding:14px 18px;border-radius:14px;background:#F7F9FC}
+body.kata .pastq .note2{margin:0 0 .5em;font-size:13.5px;line-height:1.85}
+body.kata .pastq .note2:last-child{margin-bottom:0}
+body.kata .author2{margin:24px 0 18px;padding:16px 18px;border-radius:16px;background:#F7F9FC}
+
+body.kata .author2 + *{margin-top:0!important}
+body.kata .author2 .an{display:flex;align-items:center;gap:10px;margin:0;font-size:15px}
+body.kata .author2 .an img{width:34px;height:34px;border-radius:50%}
+body.kata .author2 .ab{margin:8px 0 0;font-size:14px;line-height:1.85}
+body.kata .rs .rs-how{margin:8px 0 0;font-size:12.5px;line-height:1.7;color:var(--sub)}
+body.kata .rs .tx small.rs-more{display:block;margin-top:4px;font-size:12px;line-height:1.6;color:var(--sub)}
+body.kata .x-note{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--sub)}
+
+body.kata .tgrid .fd{font-size:11.5px;letter-spacing:0}
+@media (min-width:761px){body.kata .tgrid .fd{font-size:11px}}
+
+body.kata .x-note.x-listen-line{max-width:640px;margin:16px 0 0;padding:10px 16px;border-radius:14px;background:#F2F7FC;font-size:13.5px;line-height:1.8;color:var(--ink)}
+body.kata .x-listen-line a.tl{display:inline-block;margin-left:10px;font-weight:500;white-space:nowrap}
+
+
+body.kata .hero1.x-qa .hstage{display:grid;grid-template-columns:minmax(0,520px) minmax(0,1fr);column-gap:56px;row-gap:16px;align-items:start;height:auto!important;margin-top:22px;padding:0 0 70px}
+body.kata .hero1.x-qa .hstage>.qb{position:relative;grid-column:1;grid-row:1;left:auto!important;right:auto!important;top:auto!important;width:auto!important;max-width:none!important;padding:20px 28px!important}
+body.kata .hero1.x-qa .hstage>.x-ans{position:relative;grid-column:1;grid-row:2;grid-template-columns:76px minmax(0,1fr);gap:14px;margin:0}
+body.kata .hero1.x-qa .x-ans img{width:76px}
+body.kata .hero1.x-qa .x-ans .sb{font-size:var(--fs-talk);line-height:1.85;padding:14px 20px}
+body.kata .hero1.x-qa .x-ans .sb .who{display:block;font-size:11.5px;color:var(--sub);letter-spacing:.1em}
+body.kata .hero1.x-qa .hstage>.who1{position:relative;grid-column:2;grid-row:1/3;align-self:center;justify-self:start;right:auto!important;bottom:auto!important}
+body.kata .hero1.x-qa .garl{left:auto;right:4%;top:-18px;width:300px}
+body.kata .hero1.x-qa .hstage>.x-ans{z-index:4}
+body.kata .hero1.x-qa .deco.tent,body.kata .hero1.x-qa .deco.bu1{display:none}
+@media (min-width:761px){
+  body.kata .hero1.x-qa{padding-top:30px!important}
+  body.kata .hero1.x-qa h1{margin-top:8px}
+  body.kata .hero1.x-qa .hstage{margin-top:16px}
+  body.kata .hero1.x-qa .x-ans .sb{padding:12px 20px}
+  /* 03 コラム：#試験対策 #団体えらび を連載名と同じ行に（確認C 2回目・PCで答えの最後まで） */
+  body.kata .x-col-hero.x-qa .x-tg br{display:none}
+  body.kata .x-col-hero.x-qa .x-tg>span:first-of-type{margin-left:14px}
+}
+@media (max-width:760px){
+  body.kata .hero1.x-qa .hstage{grid-template-columns:minmax(0,1fr) 76px;column-gap:6px;row-gap:10px;margin:10px 0 0;padding:0 0 46px}
+  body.kata .hero1.x-qa .hstage>.qb{left:auto!important;right:auto!important;padding:11px 14px!important;font-size:17px!important;line-height:1.6!important}
+  body.kata .hero1.x-qa .qb .lb{margin-bottom:2px;font-size:12.5px!important}
+  body.kata .hero1.x-qa .qb small{margin-top:2px!important;font-size:13px!important}
+  body.kata .hero1.x-qa .qb::after{right:-8px;top:46%;bottom:auto;width:16px;height:16px}
+  body.kata .hero1.x-qa .hstage>.who1{grid-column:2;grid-row:1;align-self:end;justify-self:end;width:76px!important;height:88px!important}
+  body.kata .hero1.x-qa .mpic{width:76px!important;height:84px!important}
+  body.kata .hero1.x-qa .who1 .hm{display:none}
+  body.kata .hero1.x-qa .hstage>.x-ans{grid-column:1/-1;grid-row:2;grid-template-columns:38px minmax(0,1fr);gap:8px;align-items:start}
+  body.kata .hero1.x-qa .x-ans img{width:38px;margin-top:6px}
+  body.kata .hero1.x-qa .x-ans .sb{font-size:15px;line-height:1.7;padding:9px 14px}
+  /* 03 コラム：連載名と見出しの間を詰め、答えの最後の行まで1画面目に（確認C 2回目） */
+  body.kata .x-col-hero.x-qa{padding-top:0!important}
+  body.kata .x-col-hero.x-qa .x-tagline{margin:6px 0 4px}
+  body.kata .x-col-hero.x-qa .x-ans .sb{line-height:1.65}
+  body.kata .x-col-hero.x-qa h1{margin-top:2px}
+  body.kata .x-col-hero.x-qa .hstage{margin-top:4px;row-gap:6px}
+  body.kata .x-col-hero.x-qa .hstage>.qb{padding:8px 14px!important}
+  body.kata .x-col-hero.x-qa .x-ans .sb{padding:7px 14px}
+  body.kata .hero1.x-qa .x-ans .sb .who{display:inline;margin-right:.6em}
+  body.kata .hero1.x-qa .garl,body.kata .hero1.x-qa .cld{display:none}
+}
+/* 03：芝生の段はモヤンの話だけ（サニー先生の返事は頭へ） */
+body.kata .x-talk .pair.x-solo{grid-template-columns:1fr}
+
+
+@media (min-width:900px){
+body.kata main .x-uhero.x-uhero{background:url("../img/kata/hero_library.webp") right 1.5% bottom/min(54vw,760px) auto no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201000%20170%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%23EEF4D6%27%20d%3D%27M0%20152%20C130%20138%20230%2098%20380%2078%20C560%2054%20720%2062%20840%2046%20C910%2037%20960%2030%201000%2028%20L1000%20170%20L0%20170%20Z%27/%3E%3C/svg%3E") left bottom/100% 170px no-repeat,#fff!important;padding-bottom:120px!important;min-height:600px}
+body.kata main .x-uhero.x-uhero>.w>*{max-width:min(500px,42vw);margin-left:0!important;margin-right:auto!important;text-align:left}
+body.kata main .x-uhero.x-uhero>.w>* h1{max-width:none}
+body.kata main .lst.x-uhero.x-uhero>.w>*{max-width:min(560px,44vw)}
+/* 11/29 理論家の一覧：サニー先生の吹き出しは、右の絵のサニー先生の手前で終える（絵の左から7.5％の所まで） */
+body.kata main .lst.x-uhero.x-uhero:has(.x-keifu-go) .sunline.sunline{margin-bottom:16px;--iw:min(54vw,760px);max-width:min(560px,44vw,calc((100vw - var(--iw)) * .985 + var(--iw) * .075 - max(24px,50vw - 476px)))}
+body.kata main .zhead.x-uhero.x-uhero{background:url("../img/kata/hero_library.webp") right 1.5% top 60px/min(40vw,540px) auto no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201000%20170%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%23EEF4D6%27%20d%3D%27M0%20152%20C130%20138%20230%2098%20380%2078%20C560%2054%20720%2062%20840%2046%20C910%2037%20960%2030%201000%2028%20L1000%20170%20L0%20170%20Z%27/%3E%3C/svg%3E") left 0 top calc(min(40vw,540px) * .5628 - 108px)/100% 170px no-repeat,linear-gradient(180deg,#fff calc(min(40vw,540px) * .5628 + 60px),#EEF4D6 calc(min(40vw,540px) * .5628 + 60px))!important;padding-bottom:64px!important}
+body.kata main .zhead.x-uhero.x-uhero>.w{display:block!important}body.kata main .zhead.x-uhero.x-uhero .zh{display:block!important}body.kata main .zhead.x-uhero.x-uhero .zh>*{max-width:100%}body.kata main .zhead.x-uhero.x-uhero .zh>*+*{margin-top:18px}body.kata main .zhead.x-uhero.x-uhero>.w>*{width:min(600px,50vw);max-width:min(600px,50vw)}body.kata main .zhead.x-uhero.x-uhero>.w>.x-step-tag,body.kata main .zhead.x-uhero.x-uhero>.w>.x-tagline{width:auto}
+body.kata main .dhero.x-uhero.x-uhero>.w{grid-template-columns:minmax(0,1fr)!important;gap:18px}
+body.kata main .dhero.x-uhero.x-uhero>.w .dart{position:static;height:auto;min-height:0;width:auto}
+body.kata main .dhero.x-uhero.x-uhero>.w .dart img{display:none}
+body.kata main .dhero.x-uhero.x-uhero>.w .dart .bub{position:static;margin:0;max-width:340px;transform:none}
+}
+
+
+body.kata .nf:has(img[src$="nigaoe/adler.webp"]),body.kata a.nf:has(img[src$="nigaoe/adler.webp"]),body.kata .nf:has(img[src*="nigaoe/adler_"]),body.kata a.nf:has(img[src*="nigaoe/adler_"]),body.kata .nf:has(img[src$="nigaoe/anna-freud.webp"]),body.kata a.nf:has(img[src$="nigaoe/anna-freud.webp"]),body.kata .nf:has(img[src*="nigaoe/anna-freud_"]),body.kata a.nf:has(img[src*="nigaoe/anna-freud_"]),body.kata .nf:has(img[src$="nigaoe/berne.webp"]),body.kata a.nf:has(img[src$="nigaoe/berne.webp"]),body.kata .nf:has(img[src*="nigaoe/berne_"]),body.kata a.nf:has(img[src*="nigaoe/berne_"]),body.kata .nf:has(img[src$="nigaoe/bordin.webp"]),body.kata a.nf:has(img[src$="nigaoe/bordin.webp"]),body.kata .nf:has(img[src*="nigaoe/bordin_"]),body.kata a.nf:has(img[src*="nigaoe/bordin_"]),body.kata .nf:has(img[src$="nigaoe/brill.webp"]),body.kata a.nf:has(img[src$="nigaoe/brill.webp"]),body.kata .nf:has(img[src*="nigaoe/brill_"]),body.kata a.nf:has(img[src*="nigaoe/brill_"]),body.kata .nf:has(img[src$="nigaoe/freud.webp"]),body.kata a.nf:has(img[src$="nigaoe/freud.webp"]),body.kata .nf:has(img[src*="nigaoe/freud_"]),body.kata a.nf:has(img[src*="nigaoe/freud_"]),body.kata .nf:has(img[src$="nigaoe/jung.webp"]),body.kata a.nf:has(img[src$="nigaoe/jung.webp"]),body.kata .nf:has(img[src*="nigaoe/jung_"]),body.kata a.nf:has(img[src*="nigaoe/jung_"]){background:#D6DAE3!important;border-color:#D6DAE3!important}
+body.kata .x-kei li.k-seishin::before{background:#D6DAE3}
+body.kata .nf:has(img[src$="nigaoe/bowlby.webp"]),body.kata a.nf:has(img[src$="nigaoe/bowlby.webp"]),body.kata .nf:has(img[src*="nigaoe/bowlby_"]),body.kata a.nf:has(img[src*="nigaoe/bowlby_"]),body.kata .nf:has(img[src$="nigaoe/bronfenbrenner.webp"]),body.kata a.nf:has(img[src$="nigaoe/bronfenbrenner.webp"]),body.kata .nf:has(img[src*="nigaoe/bronfenbrenner_"]),body.kata a.nf:has(img[src*="nigaoe/bronfenbrenner_"]),body.kata .nf:has(img[src$="nigaoe/buhler.webp"]),body.kata a.nf:has(img[src$="nigaoe/buhler.webp"]),body.kata .nf:has(img[src*="nigaoe/buhler_"]),body.kata a.nf:has(img[src*="nigaoe/buhler_"]),body.kata .nf:has(img[src$="nigaoe/erikson.webp"]),body.kata a.nf:has(img[src$="nigaoe/erikson.webp"]),body.kata .nf:has(img[src*="nigaoe/erikson_"]),body.kata a.nf:has(img[src*="nigaoe/erikson_"]),body.kata .nf:has(img[src$="nigaoe/ginzberg.webp"]),body.kata a.nf:has(img[src$="nigaoe/ginzberg.webp"]),body.kata .nf:has(img[src*="nigaoe/ginzberg_"]),body.kata a.nf:has(img[src*="nigaoe/ginzberg_"]),body.kata .nf:has(img[src$="nigaoe/havighurst.webp"]),body.kata a.nf:has(img[src$="nigaoe/havighurst.webp"]),body.kata .nf:has(img[src*="nigaoe/havighurst_"]),body.kata a.nf:has(img[src*="nigaoe/havighurst_"]),body.kata .nf:has(img[src$="nigaoe/kubler-ross.webp"]),body.kata a.nf:has(img[src$="nigaoe/kubler-ross.webp"]),body.kata .nf:has(img[src*="nigaoe/kubler-ross_"]),body.kata a.nf:has(img[src*="nigaoe/kubler-ross_"]),body.kata .nf:has(img[src$="nigaoe/levinson.webp"]),body.kata a.nf:has(img[src$="nigaoe/levinson.webp"]),body.kata .nf:has(img[src*="nigaoe/levinson_"]),body.kata a.nf:has(img[src*="nigaoe/levinson_"]),body.kata .nf:has(img[src$="nigaoe/piaget.webp"]),body.kata a.nf:has(img[src$="nigaoe/piaget.webp"]),body.kata .nf:has(img[src*="nigaoe/piaget_"]),body.kata a.nf:has(img[src*="nigaoe/piaget_"]),body.kata .nf:has(img[src$="nigaoe/savickas.webp"]),body.kata a.nf:has(img[src$="nigaoe/savickas.webp"]),body.kata .nf:has(img[src*="nigaoe/savickas_"]),body.kata a.nf:has(img[src*="nigaoe/savickas_"]),body.kata .nf:has(img[src$="nigaoe/super.webp"]),body.kata a.nf:has(img[src$="nigaoe/super.webp"]),body.kata .nf:has(img[src*="nigaoe/super_"]),body.kata a.nf:has(img[src*="nigaoe/super_"]),body.kata .nf:has(img[src$="nigaoe/tiedeman.webp"]),body.kata a.nf:has(img[src$="nigaoe/tiedeman.webp"]),body.kata .nf:has(img[src*="nigaoe/tiedeman_"]),body.kata a.nf:has(img[src*="nigaoe/tiedeman_"]),body.kata .nf:has(img[src$="nigaoe/vygotsky.webp"]),body.kata a.nf:has(img[src$="nigaoe/vygotsky.webp"]),body.kata .nf:has(img[src*="nigaoe/vygotsky_"]),body.kata a.nf:has(img[src*="nigaoe/vygotsky_"]){background:#CFE8C0!important;border-color:#CFE8C0!important}
+body.kata .x-kei li.k-hattatsu::before{background:#CFE8C0}
+body.kata .nf:has(img[src$="nigaoe/binswanger.webp"]),body.kata a.nf:has(img[src$="nigaoe/binswanger.webp"]),body.kata .nf:has(img[src*="nigaoe/binswanger_"]),body.kata a.nf:has(img[src*="nigaoe/binswanger_"]),body.kata .nf:has(img[src$="nigaoe/boss.webp"]),body.kata a.nf:has(img[src$="nigaoe/boss.webp"]),body.kata .nf:has(img[src*="nigaoe/boss_"]),body.kata a.nf:has(img[src*="nigaoe/boss_"]),body.kata .nf:has(img[src$="nigaoe/carkhuff.webp"]),body.kata a.nf:has(img[src$="nigaoe/carkhuff.webp"]),body.kata .nf:has(img[src*="nigaoe/carkhuff_"]),body.kata a.nf:has(img[src*="nigaoe/carkhuff_"]),body.kata .nf:has(img[src$="nigaoe/frankl.webp"]),body.kata a.nf:has(img[src$="nigaoe/frankl.webp"]),body.kata .nf:has(img[src*="nigaoe/frankl_"]),body.kata a.nf:has(img[src*="nigaoe/frankl_"]),body.kata .nf:has(img[src$="nigaoe/gendlin.webp"]),body.kata a.nf:has(img[src$="nigaoe/gendlin.webp"]),body.kata .nf:has(img[src*="nigaoe/gendlin_"]),body.kata a.nf:has(img[src*="nigaoe/gendlin_"]),body.kata .nf:has(img[src$="nigaoe/hansen.webp"]),body.kata a.nf:has(img[src$="nigaoe/hansen.webp"]),body.kata .nf:has(img[src*="nigaoe/hansen_"]),body.kata a.nf:has(img[src*="nigaoe/hansen_"]),body.kata .nf:has(img[src$="nigaoe/husserl.webp"]),body.kata a.nf:has(img[src$="nigaoe/husserl.webp"]),body.kata .nf:has(img[src*="nigaoe/husserl_"]),body.kata a.nf:has(img[src*="nigaoe/husserl_"]),body.kata .nf:has(img[src$="nigaoe/kokubu.webp"]),body.kata a.nf:has(img[src$="nigaoe/kokubu.webp"]),body.kata .nf:has(img[src*="nigaoe/kokubu_"]),body.kata a.nf:has(img[src*="nigaoe/kokubu_"]),body.kata .nf:has(img[src$="nigaoe/maslow.webp"]),body.kata a.nf:has(img[src$="nigaoe/maslow.webp"]),body.kata .nf:has(img[src*="nigaoe/maslow_"]),body.kata a.nf:has(img[src*="nigaoe/maslow_"]),body.kata .nf:has(img[src$="nigaoe/may.webp"]),body.kata a.nf:has(img[src$="nigaoe/may.webp"]),body.kata .nf:has(img[src*="nigaoe/may_"]),body.kata a.nf:has(img[src*="nigaoe/may_"]),body.kata .nf:has(img[src$="nigaoe/perls.webp"]),body.kata a.nf:has(img[src$="nigaoe/perls.webp"]),body.kata .nf:has(img[src*="nigaoe/perls_"]),body.kata a.nf:has(img[src*="nigaoe/perls_"]),body.kata .nf:has(img[src$="nigaoe/rogers.webp"]),body.kata a.nf:has(img[src$="nigaoe/rogers.webp"]),body.kata .nf:has(img[src*="nigaoe/rogers_"]),body.kata a.nf:has(img[src*="nigaoe/rogers_"]),body.kata .nf:has(img[src$="nigaoe/yalom.webp"]),body.kata a.nf:has(img[src$="nigaoe/yalom.webp"]),body.kata .nf:has(img[src*="nigaoe/yalom_"]),body.kata a.nf:has(img[src*="nigaoe/yalom_"]){background:#BFDDF3!important;border-color:#BFDDF3!important}
+body.kata .x-kei li.k-seicho::before{background:#BFDDF3}
+body.kata .nf:has(img[src$="nigaoe/bandura.webp"]),body.kata a.nf:has(img[src$="nigaoe/bandura.webp"]),body.kata .nf:has(img[src*="nigaoe/bandura_"]),body.kata a.nf:has(img[src*="nigaoe/bandura_"]),body.kata .nf:has(img[src$="nigaoe/beck.webp"]),body.kata a.nf:has(img[src$="nigaoe/beck.webp"]),body.kata .nf:has(img[src*="nigaoe/beck_"]),body.kata a.nf:has(img[src*="nigaoe/beck_"]),body.kata .nf:has(img[src$="nigaoe/deshazer-berg.webp"]),body.kata a.nf:has(img[src$="nigaoe/deshazer-berg.webp"]),body.kata .nf:has(img[src*="nigaoe/deshazer-berg_"]),body.kata a.nf:has(img[src*="nigaoe/deshazer-berg_"]),body.kata .nf:has(img[src$="nigaoe/ellis.webp"]),body.kata a.nf:has(img[src$="nigaoe/ellis.webp"]),body.kata .nf:has(img[src*="nigaoe/ellis_"]),body.kata a.nf:has(img[src*="nigaoe/ellis_"]),body.kata .nf:has(img[src$="nigaoe/gelatt.webp"]),body.kata a.nf:has(img[src$="nigaoe/gelatt.webp"]),body.kata .nf:has(img[src*="nigaoe/gelatt_"]),body.kata a.nf:has(img[src*="nigaoe/gelatt_"]),body.kata .nf:has(img[src$="nigaoe/glasser.webp"]),body.kata a.nf:has(img[src$="nigaoe/glasser.webp"]),body.kata .nf:has(img[src*="nigaoe/glasser_"]),body.kata a.nf:has(img[src*="nigaoe/glasser_"]),body.kata .nf:has(img[src$="nigaoe/hilton.webp"]),body.kata a.nf:has(img[src$="nigaoe/hilton.webp"]),body.kata .nf:has(img[src*="nigaoe/hilton_"]),body.kata a.nf:has(img[src*="nigaoe/hilton_"]),body.kata .nf:has(img[src$="nigaoe/ivey.webp"]),body.kata a.nf:has(img[src$="nigaoe/ivey.webp"]),body.kata .nf:has(img[src*="nigaoe/ivey_"]),body.kata a.nf:has(img[src*="nigaoe/ivey_"]),body.kata .nf:has(img[src$="nigaoe/krumboltz.webp"]),body.kata a.nf:has(img[src$="nigaoe/krumboltz.webp"]),body.kata .nf:has(img[src*="nigaoe/krumboltz_"]),body.kata a.nf:has(img[src*="nigaoe/krumboltz_"]),body.kata .nf:has(img[src$="nigaoe/pavlov.webp"]),body.kata a.nf:has(img[src$="nigaoe/pavlov.webp"]),body.kata .nf:has(img[src*="nigaoe/pavlov_"]),body.kata a.nf:has(img[src*="nigaoe/pavlov_"]),body.kata .nf:has(img[src$="nigaoe/schlossberg.webp"]),body.kata a.nf:has(img[src$="nigaoe/schlossberg.webp"]),body.kata .nf:has(img[src*="nigaoe/schlossberg_"]),body.kata a.nf:has(img[src*="nigaoe/schlossberg_"]),body.kata .nf:has(img[src$="nigaoe/skinner.webp"]),body.kata a.nf:has(img[src$="nigaoe/skinner.webp"]),body.kata .nf:has(img[src*="nigaoe/skinner_"]),body.kata a.nf:has(img[src*="nigaoe/skinner_"]),body.kata .nf:has(img[src$="nigaoe/thorndike.webp"]),body.kata a.nf:has(img[src$="nigaoe/thorndike.webp"]),body.kata .nf:has(img[src*="nigaoe/thorndike_"]),body.kata a.nf:has(img[src*="nigaoe/thorndike_"]),body.kata .nf:has(img[src$="nigaoe/watson.webp"]),body.kata a.nf:has(img[src$="nigaoe/watson.webp"]),body.kata .nf:has(img[src*="nigaoe/watson_"]),body.kata a.nf:has(img[src*="nigaoe/watson_"]),body.kata .nf:has(img[src$="nigaoe/wolpe.webp"]),body.kata a.nf:has(img[src$="nigaoe/wolpe.webp"]),body.kata .nf:has(img[src*="nigaoe/wolpe_"]),body.kata a.nf:has(img[src*="nigaoe/wolpe_"]){background:#D9D0F2!important;border-color:#D9D0F2!important}
+body.kata .x-kei li.k-ninchi::before{background:#D9D0F2}
+body.kata .nf:has(img[src$="nigaoe/gottfredson.webp"]),body.kata a.nf:has(img[src$="nigaoe/gottfredson.webp"]),body.kata .nf:has(img[src*="nigaoe/gottfredson_"]),body.kata a.nf:has(img[src*="nigaoe/gottfredson_"]),body.kata .nf:has(img[src$="nigaoe/holland.webp"]),body.kata a.nf:has(img[src$="nigaoe/holland.webp"]),body.kata .nf:has(img[src*="nigaoe/holland_"]),body.kata a.nf:has(img[src*="nigaoe/holland_"]),body.kata .nf:has(img[src$="nigaoe/parsons.webp"]),body.kata a.nf:has(img[src$="nigaoe/parsons.webp"]),body.kata .nf:has(img[src*="nigaoe/parsons_"]),body.kata a.nf:has(img[src*="nigaoe/parsons_"]),body.kata .nf:has(img[src$="nigaoe/prediger.webp"]),body.kata a.nf:has(img[src$="nigaoe/prediger.webp"]),body.kata .nf:has(img[src*="nigaoe/prediger_"]),body.kata a.nf:has(img[src*="nigaoe/prediger_"]),body.kata .nf:has(img[src$="nigaoe/roe.webp"]),body.kata a.nf:has(img[src$="nigaoe/roe.webp"]),body.kata .nf:has(img[src*="nigaoe/roe_"]),body.kata a.nf:has(img[src*="nigaoe/roe_"]),body.kata .nf:has(img[src$="nigaoe/williamson.webp"]),body.kata a.nf:has(img[src$="nigaoe/williamson.webp"]),body.kata .nf:has(img[src*="nigaoe/williamson_"]),body.kata a.nf:has(img[src*="nigaoe/williamson_"]){background:#F0CBDD!important;border-color:#F0CBDD!important}
+body.kata .x-kei li.k-tokusei::before{background:#F0CBDD}
+body.kata .nf:has(img[src$="nigaoe/bridges.webp"]),body.kata a.nf:has(img[src$="nigaoe/bridges.webp"]),body.kata .nf:has(img[src*="nigaoe/bridges_"]),body.kata a.nf:has(img[src*="nigaoe/bridges_"]),body.kata .nf:has(img[src$="nigaoe/deci.webp"]),body.kata a.nf:has(img[src$="nigaoe/deci.webp"]),body.kata .nf:has(img[src*="nigaoe/deci_"]),body.kata a.nf:has(img[src*="nigaoe/deci_"]),body.kata .nf:has(img[src$="nigaoe/hall.webp"]),body.kata a.nf:has(img[src$="nigaoe/hall.webp"]),body.kata .nf:has(img[src*="nigaoe/hall_"]),body.kata a.nf:has(img[src*="nigaoe/hall_"]),body.kata .nf:has(img[src$="nigaoe/herzberg.webp"]),body.kata a.nf:has(img[src$="nigaoe/herzberg.webp"]),body.kata .nf:has(img[src*="nigaoe/herzberg_"]),body.kata a.nf:has(img[src*="nigaoe/herzberg_"]),body.kata .nf:has(img[src$="nigaoe/lewin.webp"]),body.kata a.nf:has(img[src$="nigaoe/lewin.webp"]),body.kata .nf:has(img[src*="nigaoe/lewin_"]),body.kata a.nf:has(img[src*="nigaoe/lewin_"]),body.kata .nf:has(img[src$="nigaoe/mcclelland.webp"]),body.kata a.nf:has(img[src$="nigaoe/mcclelland.webp"]),body.kata .nf:has(img[src*="nigaoe/mcclelland_"]),body.kata a.nf:has(img[src*="nigaoe/mcclelland_"]),body.kata .nf:has(img[src$="nigaoe/mcgregor.webp"]),body.kata a.nf:has(img[src$="nigaoe/mcgregor.webp"]),body.kata .nf:has(img[src*="nigaoe/mcgregor_"]),body.kata a.nf:has(img[src*="nigaoe/mcgregor_"]),body.kata .nf:has(img[src$="nigaoe/nicholson.webp"]),body.kata a.nf:has(img[src$="nigaoe/nicholson.webp"]),body.kata .nf:has(img[src*="nigaoe/nicholson_"]),body.kata a.nf:has(img[src*="nigaoe/nicholson_"]),body.kata .nf:has(img[src$="nigaoe/schein.webp"]),body.kata a.nf:has(img[src$="nigaoe/schein.webp"]),body.kata .nf:has(img[src*="nigaoe/schein_"]),body.kata a.nf:has(img[src*="nigaoe/schein_"]),body.kata .nf:has(img[src$="nigaoe/taylor.webp"]),body.kata a.nf:has(img[src$="nigaoe/taylor.webp"]),body.kata .nf:has(img[src*="nigaoe/taylor_"]),body.kata a.nf:has(img[src*="nigaoe/taylor_"]),body.kata .nf:has(img[src$="nigaoe/vanmaanen.webp"]),body.kata a.nf:has(img[src$="nigaoe/vanmaanen.webp"]),body.kata .nf:has(img[src*="nigaoe/vanmaanen_"]),body.kata a.nf:has(img[src*="nigaoe/vanmaanen_"]),body.kata .nf:has(img[src$="nigaoe/vroom.webp"]),body.kata a.nf:has(img[src$="nigaoe/vroom.webp"]),body.kata .nf:has(img[src*="nigaoe/vroom_"]),body.kata a.nf:has(img[src*="nigaoe/vroom_"]){background:#B9E3DA!important;border-color:#B9E3DA!important}
+body.kata .x-kei li.k-soshiki::before{background:#B9E3DA}
+body.kata .x-kei{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:14px auto 0;padding:0;list-style:none;font-size:13.5px;font-weight:700}
+body.kata .x-kei li{display:flex;align-items:center;gap:6px}
+body.kata .x-kei li::before{content:"";width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(46,74,120,.28)}
+body.kata .x-hi{font-style:normal;margin-right:1px}
+
+body.kata .rail .go{display:flex;justify-content:center;width:100%;min-height:46px;align-items:center;border:0;border-radius:999px;background:#E8875A;color:#fff!important;font-weight:700;text-decoration:none;box-shadow:0 3px 0 #C96A40}
+body.kata .rail-x,body.kata .rail-x .rs{background:#fff!important;border:0!important;box-shadow:none!important;padding-left:0!important;padding-right:0!important}
+body.kata .rail-x .tx{display:flex!important;flex-direction:column;align-items:stretch;gap:10px}
+body.kata .rail-x .tx img{order:2;width:100%!important;max-width:220px!important;height:auto!important;margin:0 auto}
+body.kata .exam-advice .adv .who2{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 6px!important;border-radius:0!important}
+body.kata .exam-advice .adv .who2::before,body.kata .exam-advice .adv .who2::after{content:none!important}
+body.kata h2,body.kata h3{text-wrap:balance}
+@media (min-width:900px){body.kata main .zhead .zh-card.zh-card{padding:32px 34px 30px}
+body.kata main .zhead .zh-card .pc.pc-r{grid-template-columns:minmax(0,1fr) 150px;gap:20px}
+body.kata main .zhead .zh-card .pc-r .pc-face{width:150px;height:150px}
+body.kata main .zhead .zh-card .pc-r .nf-hero{width:136px;height:136px}
+body.kata main .zhead .zh-card .zh-no .gen{line-height:2}
+body.kata main .zhead .zh-card h1{white-space:nowrap;font-size:30px}}
+/* 授業の箱は元の形のまま、理論家の箱の横に（重ねない） */
+body.kata main .zhead .zh>.x-jugyo{margin:18px 0 0;min-width:0}
+body.kata main .zhead .zh>.x-jugyo .lesson{margin:0;max-width:none}
+@media (min-width:900px){body.kata main .zhead.x-uhero.x-uhero>.w>.zh:has(>.x-jugyo){display:grid!important;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:28px;align-items:start;width:100%;max-width:100%}
+body.kata main .zhead.x-uhero.x-uhero .zh>.x-jugyo.x-jugyo{grid-column:2;grid-row:1;margin:calc(min(40vw,540px) * .5628 + 24px) 0 0!important}
+body.kata main .zhead .zh>.x-jugyo .lesson{display:block!important;padding:22px 24px}
+body.kata main .zhead .zh>.x-jugyo .lesson>*:first-child{margin-bottom:10px}
+body.kata main .zhead .zh>.zh-l{grid-column:1;grid-row:1;margin:0;min-width:0}}
+body.kata main .rail button.go.go[data-rs-print]{background:#E8875A!important;color:#fff!important;border:0!important;border-radius:999px!important;min-height:46px;box-shadow:0 3px 0 #C96A40!important;text-decoration:none!important;opacity:1}
+@media (min-width:900px){body.kata main .zgrid>.rail.rail{max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin}body.kata main .rail .rail-x .tx.tx img{max-width:180px!important}}
+body.kata main .dhero.x-hero>.w>.dart.dart{display:flex!important;align-items:center;justify-content:flex-start;gap:14px;position:static;height:auto!important;min-height:0;width:auto;margin:14px 0 0}
+body.kata main .dhero.x-hero>.w>.dart.dart img{display:none!important}
+body.kata main .dhero.x-hero>.w>.dart.dart img.mo{display:block!important;position:static;order:2;flex:0 0 auto;width:96px!important;height:auto!important;transform:none;margin:0}
+body.kata main .dhero.x-hero>.w>.dart.dart .bub{display:block!important;position:relative;order:1;margin:0;max-width:300px;transform:none;left:auto;right:auto;top:auto;bottom:auto}
+body.kata main .dhero.x-hero>.w>.dart.dart .bub::after{content:"";position:absolute;right:-9px;top:50%;margin-top:-8px;border-style:solid;border-width:8px 0 8px 10px;border-color:transparent transparent transparent #FFF0C4;left:auto;bottom:auto;width:0;height:0;transform:none;background:none}
+@media (max-width:760px){body.kata main .dhero.x-hero>.w>.dart.dart img.mo{width:68px!important}}
+@media (min-width:900px){
+body.kata .zgrid{grid-template-columns:minmax(0,1fr) 230px!important}
+body.kata .zgrid>.rail{grid-column:2;grid-row:1}
+body.kata .zgrid>.zmain{grid-column:1;grid-row:1}
+}
+
+
+body.kata main .x-ichiran.x-ichiran{background:#EEF4D6!important;padding-top:24px!important}
+body.kata main .x-ichiran .tgrid>li>*{background:#fff}
+body.kata main section.x-find.x-find.x-find{padding-bottom:16px!important}
+body.kata main section.x-find.x-find::after{display:none}
