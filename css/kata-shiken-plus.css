@@ -270,3 +270,17 @@ body.kata main .x-ichiran.x-ichiran{background:#EEF4D6!important;padding-top:24p
 body.kata main .x-ichiran .tgrid>li>*{background:#fff}
 body.kata main section.x-find.x-find.x-find{padding-bottom:16px!important}
 body.kata main section.x-find.x-find::after{display:none}
+/* 理論家一覧（12/1）：ひとことは文節で折る。スマホは出題の印を右に */
+body.kata .x-ichiran .tgrid .o{word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:760px){
+  body.kata .x-ichiran .tgrid a{grid-template-columns:44px minmax(0,1fr) auto}
+  body.kata .x-ichiran .tgrid .f{display:flex;grid-column:3;grid-row:1/3;gap:2px;margin:0;font-size:0}
+  body.kata .x-ichiran .tgrid .f .x-hi{font-size:12px;line-height:1}
+}
+@media (max-width:999px){body.kata .x-ichiran .tgrid .o .nw{white-space:normal}}
+/* 理論家一覧：系統の名前を押してしぼりこむ */
+body.kata .x-find .x-kei button{min-height:40px;padding:4px 8px;border:0;border-radius:999px;background:none;font:inherit;color:var(--link,#2A6DB5);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+body.kata .x-find .x-kei button[aria-pressed="true"]{background:#2E4A78;color:#fff;text-decoration:none;padding:4px 14px}
+body.kata .x-find .x-kei-state{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;min-height:40px;margin:6px 0 0;font-size:13.5px}
+body.kata .x-find .x-kei-state button{min-height:40px;padding:4px 18px;border:1.5px solid #2E4A78;border-radius:999px;background:#fff;font:inherit;font-weight:700;color:#2E4A78;cursor:pointer}
+body.kata .x-find .x-kei-state button[hidden],body.kata .x-ichiran .tgrid>li[hidden]{display:none!important}
