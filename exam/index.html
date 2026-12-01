@@ -574,6 +574,21 @@ body.kata .x-free > li{grid-template-columns:minmax(0,1fr)!important}
 body.kata .x-svc div.x-ex{grid-template-columns:minmax(0,1fr)}
 body.kata .nxt .x-column{margin:0 0 18px;padding:0;text-align:left!important;font-size:15px}
 @media (min-width:761px){body.kata .x-uhero.x-uhero{background:url("../img/kata/hero_idou_toshokan.webp") right 1.5% bottom/min(54vw,760px) auto no-repeat,url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201000%20170%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20fill%3D%27%23EEF4D6%27%20d%3D%27M0%20152%20C130%20138%20230%2098%20380%2078%20C560%2054%20720%2062%20840%2046%20C910%2037%20960%2030%201000%2028%20L1000%20170%20L0%20170%20Z%27/%3E%3C/svg%3E") left bottom/100% 170px no-repeat,#fff!important;padding-bottom:120px!important}}
+@media (min-width:761px){
+body.kata .x-qb .pane{background:none!important;box-shadow:none!important;justify-content:flex-start!important;align-items:flex-start!important;margin-top:0!important;padding:4px 0 4px 44px!important;border-radius:0!important;overflow:visible}
+body.kata .x-qb .pane::before{left:0;top:19px;width:32px;height:2px;margin:0;background:#FA9C88;border-radius:2px;transform:none;transform-origin:left center;animation:xqLine .5s ease-out both}
+body.kata .x-qb .pane .x-one{padding:0!important;background:none!important;text-align:left!important}
+body.kata .x-qb .pane .x-one .h{margin:0;font-size:20px;text-align:left;width:fit-content;max-width:100%;padding:0 4px;background:linear-gradient(transparent 58%,#FFE17A 58%,#FFE17A 92%,transparent 92%) no-repeat left center/0% 100%;animation:xqIn .5s ease-out both,xqMark .7s .3s ease-out forwards}
+body.kata .x-qb .pane .x-one .why{margin:8px 0 16px;max-width:none;text-align:left}
+body.kata .x-qb .pane .x-one>*,body.kata .x-qb .pane .empty>p{animation:xqIn .5s ease-out both}
+body.kata .x-qb .pane .empty{justify-content:flex-start;flex-direction:row}
+body.kata .x-qb .pane .empty img{display:none}
+body.kata .x-qb .pane .empty p{padding:0;background:none!important;font-size:16px;text-align:left}
+}
+@keyframes xqMark{to{background-size:100% 100%}}
+@keyframes xqLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes xqIn{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){body.kata .x-qb .pane::before,body.kata .x-qb .pane .x-one .h{background-size:100% 100%;animation:none}body.kata .x-qb .pane .x-one>*,body.kata .x-qb .pane .empty>p{animation:none}}
 @media (max-width:760px){
   body.kata .x-uhero{background-size:100% auto!important;background-position:center calc(100% + 3px)!important;padding-bottom:150px!important}
   body.kata .x-road .n.maru{width:34px;height:34px;font-size:16px}
