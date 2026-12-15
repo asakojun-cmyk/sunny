@@ -326,6 +326,19 @@ h1::after{margin:12px 0 0;border-bottom-color:var(--hat)}
 header.cover>.go-first{margin:20px 0 0;max-width:22em}
 .go-first__sub{color:var(--muted)}
 .note{margin:14px 0 0;color:var(--ink)}
+/* 12/16 直し6（ちゃん「テキストがぎゅうぎゅうすぎるので、もう少し余白を開けて。見出しとボタンと説明はもう少しゆとりを持たせて」）
+   余白は 8 の倍数の5段（8・16・24・32・40）。近い仲間ほど狭く：見出し↔試験日 24／試験日↔ボタン 32／ボタン↔小さな字 8／小さな字↔説明 32／説明↔第◯回 40（カード20）
+   説明は 14px→15px・行間 1.9→2.0・字間 0.02em（カード19：本文は 1.8 前後・字間 0〜0.02em） */
+header.cover h1{margin-top:8px}
+header.cover h1::after{margin-top:16px}
+header.cover>.spec{margin-top:24px;row-gap:8px}
+header.cover>.go-first{margin-top:16px}  /* 直し8（ちゃん「ボタンの上のキャプションはもう少し余白を狭めて」）：試験日の2行とボタンを近い仲間に 32→16 */
+header.cover .go-first__sub{margin-top:8px}
+header.cover>.note{margin-top:32px;font-size:15px;line-height:2;letter-spacing:.02em}
+header.cover>.sets{margin-top:40px}
+/* 12/16 直し7（ちゃん「説明を広げようか」）：960px 以上は説明を第◯回のボタンの列と同じ本文の幅いっぱいに。最後の行が1〜2文字にならないよう pretty で折る */
+header.cover>p.note.note.note.note{text-wrap:pretty!important}  /* 両端そろえの .hj（text-wrap:wrap!important）より強く */
+@media (min-width:960px){ header.cover>.note{max-width:none} header.cover>p.note.note.note.note{text-wrap:balance!important} }  /* PCは行の長さをそろえ、最後の行が短く残らないように */
 @media (max-width:640px){
   header.cover{--aw:100vw;--top:calc(var(--aw) * -.2);padding:calc(var(--hy) + 8px) 16px 36px}
   header.cover::before{display:none}
@@ -352,6 +365,11 @@ button.quiet{border:1px solid var(--line);color:var(--muted)}
 @media (hover:hover){.sets button:hover{background:var(--pale)}.sets button[aria-current="true"]:hover{background:var(--hat-soft)}}
 .sets button.stats{background:transparent;color:var(--link);border:0!important}
 .sets button.stats[aria-current="true"]{background:var(--hat-soft);color:var(--ink);border:2px solid var(--hat)!important}
+/* 12/16 直し5（ちゃん「第何回のボタンは２行じゃなくて、１行の方がいいかも、右側が空いちゃうもんね」）：
+   960px 以上は本文の幅いっぱいに10個を1行。959px 以下は今の5個×2行（1つが約84px より細いと「解答中 12/50」が入らないため） */
+@media (min-width:960px){
+  header.cover>.sets{max-width:none;grid-template-columns:repeat(10,minmax(0,1fr))}
+}
 
 /* ---- 時計の帯・解答用紙・問題 ---- */
 .bar{background:var(--paper);border-bottom:1px solid var(--line)}
