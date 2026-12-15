@@ -234,13 +234,14 @@ footer ul{padding-left:1.2em;margin:6px 0}
 .sets button.stats b::after{content:" ▶︎";font-size:12px}
 @media (max-width:420px){.sets{gap:6px}.sets button{min-height:54px;padding:6px 2px}.sets button b{font-size:14px}.sets button small{font-size:10px}.sets .w{display:none}}
 </style>
-<link rel="preload" href="../../fonts/maru-h2.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Kurenaido&display=swap" rel="stylesheet">
 <style>/* 丸い文字は見出し・ボタンだけ。サイトで使う字だけに絞った軽いファイルを最初から読む。本文は端末の文字 */
-@font-face{font-family:"Zen Maru Gothic";src:url(../../fonts/maru-h2.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--font-sans:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;--font:var(--font-sans)}
+:root{--font-sans:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;--font:var(--font-sans)}
 body{font-family:var(--font-sans)}
 /* 見出しの役目をする短い文字(見出し・ロゴ・ボタン・ラベル・カードの名前・大きい数字・キャラ名)は、ぜんぶ丸い文字にそろえる */
-h1,h2,h3,h4,h5,.site-logo__ja,a.button,.picnic-button,.map-guide__go,.kc__go,.exam-tool__cta,.daily-cta__label,.daily-cta-kicker,.note-dl__open,.picnic-kicker,.hero-catch,.school-eyebrow,.hitome__kicker,.hitome__sep,.gk-answer__k,.gk-toc__k,.news-list__tag,.newsflash__tag,.exam-tool__badge,.lp-profile__name,.author-profile__name,.osusume__name,.apply__name,.invite__school,.cmp-cheap__q,.setsumei-box__t,.honest-link__label,.drawer__label,.note-dl__title,.lesson__title,.study-card__name,.exam-tool__title,.term-next__label,.exam-advice__lead,.daily-card__label,.term-section-title,.chara-guide__name,.hero__chara-name,.mini-say__bubble>b,.hero-say>b,.invite__facts b,.camp-banner__stub strong,.ctab__v,.ctab__n,.num,.gk-circle__name,.sm__optb,.sm__time,.hsum__who,.cmp__name,.school-kai__k,.sm-wrap__lead strong,button.button--primary,button.button--secondary,button.primary,a.primary,.ctab__tabs button,.ctab__cap,.filter-chip,.lesson__play,.newsflash__go,.newsflash__body b,.news-row__title,.camp-banner__stub *,.camp-banner__school,.camp-banner__until,.hsum__want,.osusume__medals li,.end-cta__say,.end-cta__facts li,p.chapter,.opening__title,.map-spot__sign b,.cta-fab__sign b,.term-next__card b,.gk-circle__go,.gk-circle__when,.quiz-drill__endtitle,.quiz-picker__label,.quiz-drill__score,.moshi-cta__days,.header-search__label,.header-search__click,.search-fab__lead,.sm__step,.note-dl__label{font-family:"Zen Maru Gothic","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif!important}
+h1,h2,h3,h4,h5,.site-logo__ja,a.button,.picnic-button,.map-guide__go,.kc__go,.exam-tool__cta,.daily-cta__label,.daily-cta-kicker,.note-dl__open,.picnic-kicker,.hero-catch,.school-eyebrow,.hitome__kicker,.hitome__sep,.gk-answer__k,.gk-toc__k,.news-list__tag,.newsflash__tag,.exam-tool__badge,.lp-profile__name,.author-profile__name,.osusume__name,.apply__name,.invite__school,.cmp-cheap__q,.setsumei-box__t,.honest-link__label,.drawer__label,.note-dl__title,.lesson__title,.study-card__name,.exam-tool__title,.term-next__label,.exam-advice__lead,.daily-card__label,.term-section-title,.chara-guide__name,.hero__chara-name,.mini-say__bubble>b,.hero-say>b,.invite__facts b,.camp-banner__stub strong,.ctab__v,.ctab__n,.num,.gk-circle__name,.sm__optb,.sm__time,.hsum__who,.cmp__name,.school-kai__k,.sm-wrap__lead strong,button.button--primary,button.button--secondary,button.primary,a.primary,.ctab__tabs button,.ctab__cap,.filter-chip,.lesson__play,.newsflash__go,.newsflash__body b,.news-row__title,.camp-banner__stub *,.camp-banner__school,.camp-banner__until,.hsum__want,.osusume__medals li,.end-cta__say,.end-cta__facts li,p.chapter,.opening__title,.map-spot__sign b,.cta-fab__sign b,.term-next__card b,.gk-circle__go,.gk-circle__when,.quiz-drill__endtitle,.quiz-picker__label,.quiz-drill__score,.moshi-cta__days,.header-search__label,.header-search__click,.search-fab__lead,.sm__step,.note-dl__label{font-family:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif!important}
 /* 丸い文字はかなが小さめなので、字の間を少しつめて読みやすく(英字の見出しは広いまま) */
 h1,h2,h3,h4,h5,.site-logo__ja,a.button,.picnic-button,.map-guide__go,.kc__go,.exam-tool__cta,.daily-cta__label,.daily-cta-kicker,.note-dl__open,.hero-catch,.hitome__sep,.exam-tool__badge,.lp-profile__name,.author-profile__name,.osusume__name,.apply__name,.invite__school,.cmp-cheap__q,.setsumei-box__t,.honest-link__label,.drawer__label,.note-dl__title,.lesson__title,.study-card__name,.exam-tool__title,.term-next__label,.exam-advice__lead,.daily-card__label,.term-section-title,.chara-guide__name,.hero__chara-name,.mini-say__bubble>b,.hero-say>b,.invite__facts b,.camp-banner__stub strong,.ctab__v,.ctab__n,.num,.gk-circle__name,.sm__optb,.sm__time,.hsum__who,.cmp__name,.school-kai__k,.sm-wrap__lead strong,button.button--primary,button.button--secondary,button.primary,a.primary,.ctab__tabs button,.ctab__cap,.filter-chip,.lesson__play,.newsflash__go,.newsflash__body b,.news-row__title,.camp-banner__stub *,.camp-banner__school,.camp-banner__until,.hsum__want,.osusume__medals li,.end-cta__say,.end-cta__facts li,p.chapter,.opening__title,.map-spot__sign b,.cta-fab__sign b,.term-next__card b,.gk-circle__go,.gk-circle__when,.quiz-drill__endtitle,.quiz-picker__label,.quiz-drill__score,.moshi-cta__days,.search-fab__lead,.sm__step,.note-dl__label{letter-spacing:.03em!important}</style>
 <link rel="stylesheet" href="../../css/cb-09b94fd878.css" data-src="kyoutsu.css?v=2026.1120">
@@ -262,6 +263,141 @@ h1,h2,h3,h4,h5,.site-logo__ja,a.button,.picnic-button,.map-guide__go,.kc__go,.ex
 </style><!--sp1121-end-->
 <style id="hashi1130">.hj.hj.hj{text-align:justify!important;text-justify:inter-character;word-break:normal!important;overflow-wrap:anywhere!important;text-wrap:wrap!important;line-break:strict}.hj.hj wbr{display:none!important}.hj.hj :is(a,span,small,strong,b,label){word-break:normal!important}.hj.hj span.kn.kn:not(#brk){white-space:normal!important}.hj.hj.hj.hj-b{line-break:anywhere}.hj.hj.hj.hj-l{text-align:left!important}.hj-c.hj-c.hj-c{text-align:center!important;justify-content:center!important;align-self:stretch!important}body.kata .ncard span.nn.nn{text-align:center!important;justify-content:center!important;align-items:center!important;align-self:stretch!important;width:100%!important}</style>
 <script id="hashi1130js">(function(){function f(){var skip='nav,header,footer,table,.toc,.crumb,.say,.kgp,.hero';document.querySelectorAll('p,li,dd,blockquote,.ncard span.tl').forEach(function(e){var s=getComputedStyle(e),a=s.textAlign,w=e.clientWidth;var card=e.matches('.ncard span.tl');if((card||a==='start'||a==='left'||a==='justify')&&e.textContent.replace(/\s/g,'').length>(card?8:20)&&(card||!w||w>250)&&parseFloat(s.fontSize)<17.5&&!e.closest(skip)&&!e.querySelector('ul,ol,div,table,p'))e.classList.add('hj'),/\d:\d\d:\d\d/.test(e.textContent)&&e.classList.add('hj-b')});document.querySelectorAll('h3,h4').forEach(function(h){var b=h.parentElement;if(!b||b.firstElementChild!==h||b.matches('section,main,article,body')||h.closest(skip))return;var s=getComputedStyle(b);if(parseFloat(s.borderTopLeftRadius)>=8&&(parseFloat(s.borderTopWidth)>0||s.backgroundColor!=='rgba(0, 0, 0, 0)'))h.classList.add('hj-c')})}function w(e){var s=getComputedStyle(e),fs=parseFloat(s.fontSize),u=fs+(parseFloat(s.letterSpacing)||0),t=document.createTreeWalker(e,4),n,p=null,L={},r=document.createRange();while(n=t.nextNode())for(var i=0;i<n.length;i++){var c=n.data.charAt(i);if(!/[\u3001-\u30f6\u4e00-\u9fa0]/.test(c)){p=null;continue}r.setStart(n,i);r.setEnd(n,i+1);var b=r.getClientRects()[0];if(!b){p=null;continue}if(p&&Math.abs(p.top-b.top)<fs*.5){var k=Math.round(p.top);(L[k]=L[k]||[]).push((b.left-p.left)/u)}p=b}for(var k in L){var a=L[k].sort(function(x,y){return x-y});if(a.length>=3&&a[a.length>>1]>1.2)return true}return false}function g(){var a=Array.prototype.slice.call(document.querySelectorAll('.hj'));a.forEach(function(e){e.classList.remove('hj-l')});a.filter(function(e){return e.getClientRects().length&&w(e)}).forEach(function(e){e.classList.add('hj-l')})}var q;function later(){clearTimeout(q);q=setTimeout(g,150)}function go(){f();g();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);addEventListener('load',later);addEventListener('resize',later);document.addEventListener('toggle',later,true)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><!--hashi1130-end-->
+<style id="tonmana1216">
+/* 2026-12-16 模試のトンマナ（ラフ）：まなびピクニック day01 に合わせる。色は紺 #2E4A78・うすい紺 #566E93・線 #D5E0EE・緑 #EEF4D6・黄 #FDD54F/#fff0bf・リンク #2A6DB5・白だけ。
+   コーラルは「はじめる・開始する・採点する」の3つだけ。正解の緑・不正解の赤はそのまま。影は入れない */
+:root{
+  --paper:#fff; --surface:#fff; --ink:#2E4A78; --head:#2E4A78; --muted:#566E93; --line:#D5E0EE;
+  --coral:#ef8064; --on-coral:#fff; --link:#2A6DB5;
+  --green:#2E4A78; --sage:#566E93; --leaf-line:#D5E0EE; --grass:#EEF4D6;
+  --lemon:#fff0bf; --lemon-line:#FDD54F; --sky:#EAF3FB; --sky-line:#D5E0EE;
+  --shadow:transparent; --beige:#EAF3FB; --beige-line:#D5E0EE;
+  --hat:#FDD54F; --hat-soft:#fff0bf; --pale:#EAF3FB;
+  --font:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+  --num:"Outfit","Zen Kaku Gothic New","Hiragino Sans",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --paper:#131a24; --surface:#1a2330; --ink:#e3eaf5; --head:#e3eaf5; --muted:#a8b7cc; --line:#33435a;
+  --coral:#f08a70; --on-coral:#1b1210; --link:#8fc0f2;
+  --green:#e3eaf5; --sage:#a8b7cc; --leaf-line:#33435a; --grass:#1f2a1c;
+  --lemon:#3a3420; --lemon-line:#b8962c; --sky:#1c2a3b; --sky-line:#33435a;
+  --shadow:transparent; --beige:#1c2a3b; --beige-line:#33435a;
+  --hat:#FDD54F; --hat-soft:#3a3420; --pale:#1c2a3b } }
+:root[data-theme="dark"]{
+  --paper:#131a24; --surface:#1a2330; --ink:#e3eaf5; --head:#e3eaf5; --muted:#a8b7cc; --line:#33435a;
+  --coral:#f08a70; --on-coral:#1b1210; --link:#8fc0f2;
+  --green:#e3eaf5; --sage:#a8b7cc; --leaf-line:#33435a; --grass:#1f2a1c;
+  --lemon:#3a3420; --lemon-line:#b8962c; --sky:#1c2a3b; --sky-line:#33435a;
+  --shadow:transparent; --beige:#1c2a3b; --beige-line:#33435a;
+  --hat:#FDD54F; --hat-soft:#3a3420; --pale:#1c2a3b }
+/* 12/16 直し4（ちゃん「問題の背景は芝生のグリーンが続いてる方がいいかも、空は白でいいよ」）：
+   空（ヘッダーの下〜丘の上）は白、丘から下はページの下まで芝生の緑 #EEF4D6。箱（問題・解答用紙・結果）は白のまま（ダークは変えない）
+   （直し2のクリーム #FBF6EC はやめた） */
+:root:not([data-theme="dark"]){--paper:#EEF4D6;--sora:#fff}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){--paper:#131a24;--sora:#131a24} }
+.back{margin:0 calc(50% - 50vw);padding:14px max(16px,calc(50vw - 540px)) 0;background:var(--sora,var(--paper))}
+html,body{overflow-x:clip}
+/* 12/16 直し3：本文・上のメニュー・下のフッターを同じ中央の幅に。body の左右16pxの余白は .wrap の中へ移す */
+body{background:var(--paper);color:var(--ink);font-family:var(--font);padding-inline:0}
+.wrap{max-width:1112px;padding-inline:16px}
+.wrap>footer{max-width:none}
+footer.ft{max-width:none;margin-top:32px}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline-color:var(--link)}
+.back a,footer a,td a{color:var(--link)}
+
+/* ---- 上の段：白い地に、うすい緑の丘。右上にサニー先生の絵（本番の hero_library.webp） ---- */
+/* 12/16 直し1：絵のふちをぼかさない。絵は画面の右端につけ、絵の地面（左端は下から 9.27%・色 #EDF4D6）に、左から上がる丘の波の右端をぴったり合わせる。
+   緑の地は絵の下の端より2px上から始め、継ぎ目を絵の不透明な地面で隠す（day01 の「絵と波の位置を合わせる」やり方） */
+header.cover{--aw:min(44vw,560px);--top:56px;--ah:calc(var(--aw) * .5628);--hy:calc(var(--top) + var(--ah));--gy:calc(var(--aw) * .0927);
+  margin:0 calc(50% - 50vw) 0;padding:36px max(16px,calc(50vw - 540px)) 48px;border:0;border-radius:0;text-align:left;
+  background:linear-gradient(180deg,var(--sora,var(--paper)) calc(var(--hy) - 2px),var(--grass) calc(var(--hy) - 2px))}
+header.cover::before{content:"";position:absolute;z-index:0;left:0;right:calc(var(--aw) - 2px);top:calc(var(--hy) - var(--gy));height:calc(var(--gy) + 2px);background:var(--grass);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100 L0 96 C400 95 800 83 1000 0 L1000 100 Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100 L0 96 C400 95 800 83 1000 0 L1000 100 Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+header.cover>*{z-index:1}
+header.cover>.cover-art{position:absolute;z-index:0;right:0;top:var(--top);width:var(--aw);height:var(--ah);pointer-events:none}
+header.cover>:not(.cover-art){max-width:min(600px,calc(100% - var(--aw) + 40px))}
+.eyebrow{color:var(--muted);font-family:var(--num);font-weight:500}
+h1{color:var(--head);letter-spacing:.05em}
+h1::after{margin:12px 0 0;border-bottom-color:var(--hat)}
+.result h2::after{border-bottom-color:var(--hat)}
+.spec{justify-content:flex-start;color:var(--muted)}
+.spec b{color:var(--ink);font-family:var(--num);font-weight:500;font-size:15px}
+header.cover>.go-first{margin:20px 0 0;max-width:22em}
+.go-first__sub{color:var(--muted)}
+.note{margin:14px 0 0;color:var(--ink)}
+@media (max-width:640px){
+  header.cover{--aw:100vw;--top:calc(var(--aw) * -.2);padding:calc(var(--hy) + 8px) 16px 36px}
+  header.cover::before{display:none}
+  header.cover>:not(.cover-art){max-width:none}
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) header.cover>.cover-art{-webkit-mask-image:radial-gradient(ellipse 50% 46% at 50% 60%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 46% at 50% 60%,#000 55%,transparent 100%);opacity:.92} }
+:root[data-theme="dark"] header.cover>.cover-art{-webkit-mask-image:radial-gradient(ellipse 50% 46% at 50% 60%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 50% 46% at 50% 60%,#000 55%,transparent 100%);opacity:.92}
+
+/* ---- ボタン：ふだんは紺のふちの丸いボタン（day01 と同じ形）。コーラルは3つだけ ---- */
+button{border:2px solid var(--ink);color:var(--ink);background:var(--surface)}
+button.primary{background:var(--surface);border-color:var(--ink);color:var(--ink)}
+#btnGo,#btnStart,#btnGrade{background:var(--coral);border-color:var(--coral);color:var(--on-coral)}
+#confirmYes{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+button.quiet{border:1px solid var(--line);color:var(--muted)}
+
+/* ---- 第1〜10回：白い箱＋うすい紺の枠。えらんでいる回は黄色 ---- */
+.sets{margin:18px 0 0}
+.sets button{background:var(--surface);color:var(--ink);border:1px solid var(--line)!important}
+.sets button.doing{border-style:dashed!important;border-color:var(--muted)!important}
+.sets button.done{background:var(--surface)}
+.sets button.done small{color:var(--ink);font-weight:500}
+.sets button small{font-family:var(--num);color:var(--muted)}
+.sets button[aria-current="true"],.sets button.done[aria-current="true"]{background:var(--hat-soft);border:2px solid var(--hat)!important;box-shadow:none;padding:7px 3px;color:var(--ink)}
+@media (hover:hover){.sets button:hover{background:var(--pale)}.sets button[aria-current="true"]:hover{background:var(--hat-soft)}}
+.sets button.stats{background:transparent;color:var(--link);border:0!important}
+.sets button.stats[aria-current="true"]{background:var(--hat-soft);color:var(--ink);border:2px solid var(--hat)!important}
+
+/* ---- 時計の帯・解答用紙・問題 ---- */
+.bar{background:var(--paper);border-bottom:1px solid var(--line)}
+.clock{font-family:var(--num);font-weight:500;color:var(--ink);font-size:26px}
+.count{font-family:var(--num);color:var(--muted)}
+details.sheet,.q,.result{border:1px solid var(--line);background:var(--surface)}
+details.sheet{border-radius:16px}
+.q{border-radius:18px}
+.result{border-radius:24px}
+.cell{border:1px solid var(--line);font-family:var(--num);color:var(--muted)}
+.cell b{color:var(--ink);font-weight:500}
+.cell.flag{box-shadow:none;border-color:var(--ink);background-image:linear-gradient(var(--ink),var(--ink));background-size:100% 3px;background-position:0 100%;background-repeat:no-repeat}
+.qno{font-family:var(--num);font-weight:500;color:var(--ink);font-size:20px}
+.field{color:var(--muted)}
+.stem u{text-decoration-color:var(--hat)}
+.opt:hover{border-color:var(--line)}
+.opt input{accent-color:var(--ink)}
+.opt .n{color:var(--ink);font-family:var(--num);font-weight:500}
+.exp{border-left:4px solid var(--line);background:var(--pale);border-radius:0 14px 14px 0}
+.exp b{color:var(--ink)}
+.q .case,.stem+.case{background:var(--hat-soft);border-radius:14px}
+.rev>span{color:var(--ink)}
+.rev a{border:1px solid var(--line);color:var(--link);background:var(--surface)}
+.rev a:hover{background:var(--pale);border-color:var(--link)}
+
+/* ---- 結果画面 ---- */
+.score .pts{font-family:var(--num);font-weight:500;color:var(--ink)}
+th{color:var(--muted)}
+td.num{font-family:var(--num)}
+.meter{background:var(--line)}
+.meter i{background:var(--muted)} .meter.low i{background:var(--hat)}
+.say p{border:1px solid var(--lemon-line);background:var(--lemon)}
+.say.moyan p{border-color:var(--line);background:var(--surface)}
+.say.moyan img{filter:none}
+.say figcaption{color:var(--muted)}
+.anketo,.next,.nakama{border-top:1px dashed var(--line)}
+.ab button{border:1px solid var(--line)}
+.ab button[aria-pressed="true"]{background:var(--hat-soft);border:2px solid var(--hat);color:var(--ink)}
+.nakama .say p{background:var(--surface);border:1px solid var(--lemon-line);color:var(--ink)}
+.nakama .say.moyan p{border-color:var(--line)}
+.nakama .go a{background:var(--surface);color:var(--ink);border:2px solid var(--ink)}
+.wl summary{color:var(--ink)}
+.confirm{border:1px solid var(--lemon-line);border-radius:14px}
+footer{border-top:1px solid var(--line);color:var(--muted)}
+.scene.end{background:radial-gradient(ellipse 75% 100% at 50% 100%,var(--grass) 0 99%,transparent 100%)}
+</style>
 </head>
 <body>
 <header class="hd"><div class="w"><a class="logo" href="/"><img src="../../img/kata/sunny.webp" alt="">キャリコン学びピクニック</a><nav class="nav" aria-label="メニュー"><a href="/careers/">キャリコンとは</a><a href="/schools/">講座をえらぶ</a><a href="/school-guides/kyufukin/">費用と給付金</a><a href="/exam/" class="on">試験対策</a><a href="/shikaku-guide/#touroku">受かったあと</a></nav></div></header>
@@ -269,8 +405,7 @@ h1,h2,h3,h4,h5,.site-logo__ja,a.button,.picnic-button,.map-guide__go,.kc__go,.ex
 <div class="wrap">
   <p class="back"><a href="/exam/">◀︎ キャリコン学びピクニック(試験対策マップ)にもどる</a><a href="/exam-guide/bunya/">分野別演習(160問)はこちら ▶︎</a></p>
   <header class="cover">
-    <img class="cloud cl" data-ill="cloudL" alt="" width="96" height="62">
-    <img class="cloud cr" data-ill="cloudR" alt="" width="96" height="68">
+    <img class="cover-art" src="../../img/kata/hero_library.webp" alt="" width="1672" height="941" aria-hidden="true">
     <p class="eyebrow">MOCK EXAM</p>
     <h1>キャリコン学科 模擬試験<br>第34回対策・全10回(無料)</h1>
     <ul class="spec">
@@ -283,7 +418,6 @@ h1,h2,h3,h4,h5,.site-logo__ja,a.button,.picnic-button,.map-guide__go,.kc__go,.ex
     <div class="go-first"><button class="primary" id="btnGo" type="button">第1回をはじめる</button><p class="go-first__sub"><span class="nb">50問・100分／登録なし・無料。</span><wbr><span class="nb">押すと時計が動きます</span></p></div>
     <p class="note">公式の出題範囲に沿って作った、オリジナルの問題です。過去問の転載ではありません。全10回(各50問・あわせて500問)を、登録なし・無料で解けます。回ごとに扱う論点を変えています。「開始する」を押すと時計が動きます。解答と成績は、この端末に自動で保存されます。採点すると、全問の解説と、まちがえた問題ごとの復習ページを案内します。さいごに、押すだけのアンケートがあります。</p>
     <nav class="sets" id="sets" aria-label="模擬試験の回を選ぶ"></nav>
-    <div class="scene" aria-hidden="true"><img data-ill="flowerL" alt="" height="44"><img class="wide" data-ill="pinwheel" alt="" height="70"><img data-ill="note" alt="" height="58"><img data-ill="pencil" alt="" height="58"><img class="wide" data-ill="tent" alt="" height="78"><img data-ill="flowerR" alt="" height="54"></div>
   </header>
 
   <div class="bar" id="bar">
