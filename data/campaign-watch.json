@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-18",
+ "checked": "2026-12-19",
  "schools": {
   "chiiki": {
    "name": "地域連携プラットフォーム",
@@ -26,8 +26,7 @@
       "書籍購入特典",
       "給付金対象外特典"
      ],
-     "fails": 1,
-     "error": "fetch failed"
+     "fails": 0
     },
     "https://careerjp.work/cc1/tokuten": {
      "snippets": [
@@ -70,8 +69,7 @@
       "申込フォームにて「給付金対象外特典」を選択していただければ、追加の提出書類は不要です。",
       "給付金対象外特典"
      ],
-     "fails": 1,
-     "error": "fetch failed"
+     "fails": 0
     }
    }
   },
@@ -265,13 +263,6 @@
   }
  },
  "recent": [
-  {
-   "date": "2026-12-12",
-   "school": "LEC東京リーガルマインド",
-   "url": "https://www.lec-jp.com/caricon/kouza/yousei/",
-   "kind": "増えた",
-   "text": "オンライン限定・年内最後のダブル得！最大30％割引＆ポイント5倍即時付与！ 12月11日(金)16:00～12月16日(水)23:59"
-  },
   {
    "date": "2026-12-14",
    "school": "LEC東京リーガルマインド",
