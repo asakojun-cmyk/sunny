@@ -101,6 +101,22 @@ body.kata .koe__kira.k2{right:-2px;bottom:112px;width:14px;height:14px}
 body.kata .koe__kira.k3{right:-4px;bottom:40px;width:12px;height:12px}
 body.kata .koe__kira.k4{right:30px;top:-10px;width:16px;height:16px}}
 </style>
+<style id="keep1220">/* 12/20 ちゃん「全部残せない？」：古い型にあった 模擬試験のご案内（あと◯日）・第34回を受ける方へ を新しい型で残す */
+body.kata .mcta{max-width:420px;margin:22px 0 0;padding:18px 20px 20px;border-radius:24px;background:#fff}
+body.kata .mcta .mcd{margin:0;font-size:15px;font-weight:700;color:var(--ink)}
+body.kata .mcta .mcd b{font-family:Outfit;font-size:32px;font-weight:500;line-height:1.1;padding:0 3px;color:#C2502A}
+body.kata .mcta .sguide{margin:12px 0 0;grid-template-columns:48px minmax(0,1fr)}
+body.kata .mcta .sguide img{width:48px;border-radius:50%}
+body.kata .mcta :is(.mcd,.sguide p,.mspec){word-break:keep-all;overflow-wrap:anywhere}
+body.kata .mcta .mspec{margin:12px 0 0;font-size:13px;line-height:1.7;color:var(--sub)}
+body.kata .mcta .mbtn{display:flex;justify-content:center;align-items:center;gap:8px;max-width:320px;margin:12px 0 0;padding:11px 20px;border:1.5px solid #E2A68D;border-radius:999px;background:#FBEDE6;color:#9A4A30;font-size:14.5px;font-weight:700;text-decoration:none}
+body.kata .mcta .mbtn::after{content:"→"}
+body.kata .mcta .mbtn:hover{background:#F7E0D5}
+body.kata .xplan{margin:18px 0 0;text-align:center;font-size:14.5px;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:700px){body.kata .mcta{max-width:none;padding:16px 16px 18px}body.kata .mcta .mbtn{max-width:none}}
+/* PC：ヒーローの右上（絵の上の空き）に置き、モヤンと本棚の絵を1画面めに残す */
+@media (min-width:1000px){body.kata .dhero>.w{position:relative}body.kata .dhero .mcta{position:absolute;top:-14px;right:24px;width:400px;margin:0;padding:14px 18px 16px;box-shadow:0 6px 18px rgba(46,74,120,.08)}body.kata .dhero .mcta .sguide,body.kata .dhero .mcta .mspec,body.kata .dhero .mcta .mbtn{margin-top:8px}}
+</style>
 <style id="hashi1130">.hj.hj.hj{text-align:justify!important;text-justify:inter-character;word-break:normal!important;overflow-wrap:anywhere!important;text-wrap:wrap!important;line-break:strict}.hj.hj wbr{display:none!important}.hj.hj :is(a,span,small,strong,b,label){word-break:normal!important}.hj.hj span.kn.kn:not(#brk){white-space:normal!important}.hj.hj.hj.hj-b{line-break:anywhere}.hj.hj.hj.hj-l{text-align:left!important}.hj-c.hj-c.hj-c{text-align:center!important;justify-content:center!important;align-self:stretch!important}body.kata .ncard span.nn.nn{text-align:center!important;justify-content:center!important;align-items:center!important;align-self:stretch!important;width:100%!important}</style>
 <script id="hashi1130js">(function(){function f(){var skip='nav,header,footer,table,.toc,.crumb,.say,.kgp,.hero';document.querySelectorAll('p,li,dd,blockquote,.ncard span.tl').forEach(function(e){var s=getComputedStyle(e),a=s.textAlign,w=e.clientWidth;var card=e.matches('.ncard span.tl');if((card||a==='start'||a==='left'||a==='justify')&&e.textContent.replace(/\s/g,'').length>(card?8:20)&&(card||!w||w>250)&&parseFloat(s.fontSize)<17.5&&!e.closest(skip)&&!e.querySelector('ul,ol,div,table,p'))e.classList.add('hj'),/\d:\d\d:\d\d/.test(e.textContent)&&e.classList.add('hj-b')});document.querySelectorAll('h3,h4').forEach(function(h){var b=h.parentElement;if(!b||b.firstElementChild!==h||b.matches('section,main,article,body')||h.closest(skip))return;var s=getComputedStyle(b);if(parseFloat(s.borderTopLeftRadius)>=8&&(parseFloat(s.borderTopWidth)>0||s.backgroundColor!=='rgba(0, 0, 0, 0)'))h.classList.add('hj-c')})}function w(e){var s=getComputedStyle(e),fs=parseFloat(s.fontSize),u=fs+(parseFloat(s.letterSpacing)||0),t=document.createTreeWalker(e,4),n,p=null,L={},r=document.createRange();while(n=t.nextNode())for(var i=0;i<n.length;i++){var c=n.data.charAt(i);if(!/[\u3001-\u30f6\u4e00-\u9fa0]/.test(c)){p=null;continue}r.setStart(n,i);r.setEnd(n,i+1);var b=r.getClientRects()[0];if(!b){p=null;continue}if(p&&Math.abs(p.top-b.top)<fs*.5){var k=Math.round(p.top);(L[k]=L[k]||[]).push((b.left-p.left)/u)}p=b}for(var k in L){var a=L[k].sort(function(x,y){return x-y});if(a.length>=3&&a[a.length>>1]>1.2)return true}return false}function g(){var a=Array.prototype.slice.call(document.querySelectorAll('.hj'));a.forEach(function(e){e.classList.remove('hj-l')});a.filter(function(e){return e.getClientRects().length&&w(e)}).forEach(function(e){e.classList.add('hj-l')})}var q;function later(){clearTimeout(q);q=setTimeout(g,150)}function go(){f();g();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);addEventListener('load',later);addEventListener('resize',later);document.addEventListener('toggle',later,true)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><!--hashi1130-end-->
 </head>
@@ -127,6 +143,12 @@ body.kata .koe__kira.k4{right:30px;top:-10px;width:16px;height:16px}}
     <p class="sub">すきま時間に、テンポよく。</p>
     <ul class="facts"><li class="x-free">無料・登録なし</li><li>自動で採点</li><li>全問に解説つき</li></ul>
     <p class="qsw"><button class="cta qstart" type="button" data-qk-quick>1分でスタート（3問）</button></p>
+    <aside class="mcta" aria-label="模擬試験のご案内">
+      <p class="mcd" data-exam-countdown data-exam-date="2027-03-07" data-exam-kai="34">第34回の試験まで、あと<b data-exam-days>105</b>日！</p>
+      <div class="sguide"><img src="../../img/chan-map-s.webp" alt="" width="48" height="48"><p><span class="who">運営者のちゃん</span><strong>模擬試験、<wbr>作りました！</strong><wbr>本番と<wbr>同じ<wbr>50問・<wbr>100分で、<wbr>力だめし<wbr>しませんか。</p></div>
+      <p class="mspec">無料・<wbr>登録なし／<wbr>自動で<wbr>採点／<wbr>全問に<wbr>解説つき</p>
+      <a class="mbtn" href="/exam-guide/moshi/">模擬試験に挑戦する</a>
+    </aside>
   </div>
   <div class="dart" aria-hidden="true">
     <p class="bub"><span class="who">モヤン</span>1分だけでもいいの？…それならスキマ時間にできそう！ふんふん。</p>
@@ -240,6 +262,7 @@ body.kata .koe__kira.k4{right:30px;top:-10px;width:16px;height:16px}}
     </aside>
   </div>
     <p class="x-note">※ 問題はすべて当サイトのオリジナルです(実際の過去問の転載ではありません)。</p>
+    <p class="xplan"><a class="tl" href="/exam/#nagare"><b>第34回(3月7日)を<wbr>受ける方へ</b> <wbr>試験日までの<wbr>流れと<wbr>勉強の道</a></p>
 </div></section>
 
 <section class="sec2 gara" id="tsugi"><div class="w">
@@ -282,8 +305,10 @@ body.kata .koe__kira.k4{right:30px;top:-10px;width:16px;height:16px}}
   <p class="copy">運営者：岩脇 朝子　&copy; 2026 キャリコン学びピクニック</p>
 </div></footer>
 <nav class="bn" aria-label="下のメニュー"><a href="/" data-ev="nav_home"><span><i>⌂</i>ホーム</span></a><a href="/start/" data-ev="nav_michi"><span><i>⋯</i>勉強の道</span></a><a href="/exam-guide/last-30days/#mainichi" data-ev="nav_daily" data-bn-mid><span><i>?</i>今日の問題</span></a><a href="/search/" data-ev="nav_search"><span><i>⌕</i>さがす</span></a><a href="#sitemap" data-ev="nav_menu"><span><i>≡</i>メニュー</span></a></nav>
+<script src="../../js/plan-check.js?v=2026.1122" defer></script>
 <script src="../../js/quiz-drill.js?v=2026.1018q" defer></script>
 <script src="../../js/quiz-kata.js?v=2026.1120" defer></script>
 <script src="../../js/reveal.js?v=2026.1018b" defer></script>
+<script src="../../js/search-fab.js?v=v2026.0728.1616" defer></script>
 </body>
 </html>
