@@ -220,8 +220,10 @@
   }
 
   // 「次の問題へ」などのあと、問題のいちばん上が画面に見えるところまで戻す(上へスクロールし直す手間をなくす)
+  // 12/20 ちゃん「勝手に画面が動かないように」：問題の上が画面に見えているときは動かさない。上に隠れているときだけ戻す
   function toTop(el) {
     if (!el || !el.getBoundingClientRect) return;
+    if (el.getBoundingClientRect().top >= -60) return; /* 少しだけ隠れているときも動かさない */
     var smooth = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     try { el.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "auto" }); } catch (_e) { el.scrollIntoView(true); }
   }
