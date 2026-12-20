@@ -136,6 +136,9 @@ body.kata main .dhero.x-hero>.w>.dart.dart .bub::after{right:auto!important;left
 body.kata .dlede{margin-left:0;margin-right:0;text-align:left}
 /* 12/20 ちゃん「次の問題へで画面がずれる」：ブラウザの自動の位置合わせも止める */
 body.kata [data-quiz-drill]{overflow-anchor:none}
+/* 12/20 ちゃん「説明文をもう少し上に」：緑の段の上のすき間を減らす（PC 80→36・スマホ 56→28） */
+body.kata #drill.sec2{padding-top:36px}
+@media(max-width:760px){body.kata #drill.sec2{padding-top:28px}}
 /* 12/20 ちゃん「添え書きが離れすぎ・吹き出しの中に」：吹き出しの下に点線で区切って小さく入れる。右下の人物とは重ならない幅に */
 body.kata .koe__bub .koe__note{margin:12px 110px 4px 0;padding:10px 0 0;border-top:1px dashed #DCE3EC;font-size:.75rem;line-height:1.75;color:#6b7079}
 @media(max-width:760px){body.kata .koe__bub .koe__note{margin-right:0}body.kata .koe__bub{padding-bottom:36px}}
