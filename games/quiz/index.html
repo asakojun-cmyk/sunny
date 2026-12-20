@@ -138,6 +138,9 @@ body.kata .dlede{margin-left:auto;margin-right:auto;text-align:center}
 body.kata .koe__kira.k1,body.kata .koe__kira.k3,body.kata .koe__kira.k4{display:none}
 /* 12/20 ちゃん「40代女性…を右揃えに」：添え書きが下に入り人物と重ならなくなったので、右の空きをなくす */
 body.kata .koe__bub .koe__who.koe__who{padding-right:0}
+/* 12/20 美雨ちゃん「運営者のちゃんから運営者ページへ」：文字の色はそのまま、下線で押せると分かるように */
+body.kata .mcta .who a.whoa{color:inherit;text-decoration:underline;text-decoration-color:#BFD3EA;text-underline-offset:3px}
+body.kata .mcta .who a.whoa:hover{text-decoration-color:currentColor}
 /* 12/20 ちゃん「下の吹き出しとの少し余白をとって」 */
 body.kata .dlede{margin-bottom:56px}
 @media(max-width:760px){body.kata .dlede{margin-bottom:48px}}
@@ -178,7 +181,7 @@ body.kata .koe__bub .koe__note{margin:12px 110px 4px 0;padding:10px 0 0;border-t
     <p class="qsw"><button class="cta qstart" type="button" data-qk-quick>1分でスタート（3問）</button></p>
     <aside class="mcta" aria-label="模擬試験のご案内">
       <p class="mcd" data-exam-countdown data-exam-date="2027-03-07" data-exam-kai="34">第34回の試験まで、あと<b data-exam-days>105</b>日！</p>
-      <div class="sguide"><img src="../../img/chan-map-s.webp" alt="" width="48" height="48"><p><span class="who">運営者のちゃん</span><strong>模擬試験、<wbr>作りました！</strong><wbr>本番と<wbr>同じ<wbr>50問・<wbr>100分で、<wbr>力だめし<wbr>しませんか。</p></div>
+      <div class="sguide"><img src="../../img/chan-map-s.webp" alt="" width="48" height="48"><p><span class="who"><a class="whoa" href="/about/" data-ev="quiz_chan_about">運営者のちゃん</a></span><strong>模擬試験、<wbr>作りました！</strong><wbr>本番と<wbr>同じ<wbr>50問・<wbr>100分で、<wbr>力だめし<wbr>しませんか。</p></div>
       <p class="mspec">無料・<wbr>登録なし／<wbr>自動で<wbr>採点／<wbr>全問に<wbr>解説つき</p>
       <a class="mbtn" href="/exam-guide/moshi/">模擬試験に挑戦する</a>
     </aside>
