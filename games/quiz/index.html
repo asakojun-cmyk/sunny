@@ -132,8 +132,11 @@ body.kata .dhero .mcta .sguide p::before{left:auto;right:-8px;border-left:0;bord
 /* 12/20 ちゃん「モヤンちゃんは吹き出しの左側に・反転」：三角は左向き */
 body.kata main .dhero.x-hero>.w>.dart.dart img.mo{order:0!important;transform:scaleX(-1)!important}
 body.kata main .dhero.x-hero>.w>.dart.dart .bub::after{right:auto!important;left:-9px!important;border-width:8px 10px 8px 0!important;border-color:transparent #FFF0C4 transparent transparent!important}
-/* 12/20 ちゃん「ドリルの説明文を左揃えに」：真ん中寄せをやめ、声の箱の左端にそろえる */
-body.kata .dlede{margin-left:0;margin-right:0;text-align:left}
+/* 12/20 ちゃん「ドリルの説明文をセンター揃えに」（前は左揃え）：箱も文も真ん中に */
+body.kata .dlede{margin-left:auto;margin-right:auto;text-align:center}
+/* 12/20 ちゃん「下の吹き出しとの少し余白をとって」 */
+body.kata .dlede{margin-bottom:56px}
+@media(max-width:760px){body.kata .dlede{margin-bottom:48px}}
 /* 12/20 ちゃん「次の問題へで画面がずれる」：ブラウザの自動の位置合わせも止める */
 body.kata [data-quiz-drill]{overflow-anchor:none}
 /* 12/20 ちゃん「説明文をもう少し上に」：緑の段の上のすき間を減らす（PC 80→36・スマホ 56→28） */
