@@ -21,7 +21,23 @@
   document.body.appendChild(wrap);
   wrap.classList.add("is-show");
 
+  /* 12/21 スマホで横長の帯になるときは、ページの最後に帯の高さぶんの空きを足す
+     (いちばん下までスクロールしても、運営者・© の行が帯に隠れないように) */
+  var spacer = document.createElement("div");
+  spacer.className = "cta-fab-spacer";
+  spacer.setAttribute("aria-hidden", "true");
+  var bn = document.querySelector("body > nav.bn"); /* 下のメニュー(最後で止まる)の前に入れる */
+  if (bn) document.body.insertBefore(spacer, bn); else document.body.appendChild(spacer);
+  function fit() {
+    var link = wrap.querySelector(".cta-fab__link");
+    var wide = link && link.offsetWidth > window.innerWidth * 0.6;
+    spacer.style.height = wide ? (link.offsetHeight + 16) + "px" : "0px";
+  }
+  fit();
+  window.addEventListener("resize", fit);
+
   wrap.querySelector(".cta-fab__close").addEventListener("click", function () {
+    spacer.style.height = "0px";
     wrap.classList.remove("is-show");
     try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
     setTimeout(function () { wrap.remove(); }, 300);

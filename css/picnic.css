@@ -813,6 +813,8 @@
 .guided-steps__say b{display:block;font-size:0.8125rem;color:#b08a2e;margin-bottom:3px}
 .guided-steps__say--moyan{background:#f4f8ed;border-radius:22px 22px 8px 22px}
 .guided-steps__say--moyan b{color:#6c8265}
+/* 12/21 スマホで最後の行が1〜2文字だけにならないように（対応するブラウザだけ効く・効かなくても今のまま） */
+:is(h1,h2,h3,h4,p,li,dt,dd,figcaption,th,td,blockquote){text-wrap:pretty}
 /* 小道でつながるステップ */
 .gstep-list{list-style:none;margin:8px 0;padding:0 0 0 30px;border-left:4px dotted #d9c9a2}
 .gstep{position:relative;display:flex;gap:16px;align-items:flex-start;background:#fffdf8;border-radius:22px;padding:22px 24px;margin:18px 0;box-shadow:0 8px 22px rgba(48,74,58,.08)}
@@ -827,11 +829,13 @@
 .gstep-aizuchi img{width:36px;height:auto}
 .gstep-aizuchi--r{justify-content:flex-end;margin-right:12px}
 @media(max-width:640px){
-  .gstep-list{padding-left:22px}
+  .gstep-list{padding-left:20px;margin-left:6px} /* 12/21 番号の丸が画面の左端に付かないように（左から8px） */
   .gstep{padding:18px 16px;gap:12px}
-  .gstep__num{left:-40px;width:30px;height:30px}
+  .gstep__num{left:-39px;width:30px;height:30px}
   .gstep__icon{width:48px}
   .guided-steps__say{max-width:76vw}
+  /* 12/21 縦に並ぶボタン2つ以上は、幅と端をそろえる（このサイトについて） */
+  p:has(> a.button + a.button) > a.button{display:flex;justify-content:center;width:100%;box-sizing:border-box;margin:0 0 10px}
 }
 
 /* ---- v4.0 ゆとりとシンプルな配色(2026-07-20 ちゃん指示) ---- */

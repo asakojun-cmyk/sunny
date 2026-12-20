@@ -4,6 +4,7 @@
    部品の HTML は scripts/ippen_parts.py が作る。 */
 .hd,.way,.kc,.ft,.bn{--ink:#2E4A78;--sub:#566E93;--line:#D5E0EE;--hat:#FDD54F;--link:#2A6DB5;font-family:"Zen Kaku Gothic New","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;font-weight:500;color:var(--ink);letter-spacing:.05em;box-sizing:border-box}
 .hd *,.way *,.kc *,.ft *,.bn *{box-sizing:border-box}
+.ft :is(a,p,li,h2,h3){text-wrap:pretty} /* 12/21 下のリンク集で「申込み／先」のように1文字だけ落ちないように */
 .hd>.w,.way>.w,.kc,.ft>.w{max-width:1000px;margin:0 auto;padding:0 24px}
 .hd{position:relative;z-index:20;border-bottom:1px solid var(--line);background:#fff}
 .hd>.w{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}

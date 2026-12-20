@@ -308,7 +308,9 @@ body.kata .flow li{display:grid;grid-template-columns:60px minmax(0,1fr);column-
 body.kata .flow .fn{grid-row:span 3}
 body.kata .flow .fw{margin:2px 0 0}
 body.kata .flow h3 br{display:none}
-body.kata .two,body.kata .next3{grid-template-columns:1fr;gap:14px}}
+body.kata .two,body.kata .next3{grid-template-columns:1fr;gap:14px}
+/* 12/21 縦に並ぶ「次の一歩」は、中身を左にそろえる（短いカードだけ真ん中に見えて端がそろわなかった） */
+body.kata .next3 .ncard,body.kata .next3 .ncard>span{text-align:left!important}}
 html:has(body.kata){scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html:has(body.kata){scroll-behavior:auto}}
 body.kata .sec2{scroll-margin-top:16px}
@@ -770,6 +772,10 @@ body.kata details.more .in p,body.kata details.more .in li{font-size:15px}
 body.kata .ft-row{gap:16px}
 body.kata .ft-row span{display:flex!important;flex-direction:column;align-items:center;justify-content:center;min-height:84px;padding:16px 14px!important;border:0!important;border-radius:16px;background:#F8EFDC!important;font-size:15.5px;line-height:1.55}
 body.kata .ft-row span small{margin-top:4px;font-size:13px;line-height:1.6}
+/* 12/21 カードの中の名前の部品（knw・kn・nowrap）は、箱にせず文の中にとどめる（スマホで「協会」が割れていた） */
+/* 12/21 スマホで最後の行が1〜2文字だけにならないように（対応するブラウザだけ効く・効かなくても今のまま） */
+body.kata :is(h1,h2,h3,h4,p,li,dt,dd,figcaption,th,td,blockquote){text-wrap:pretty}
+body.kata .ft-row>span small span{display:inline!important;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;font-size:inherit;line-height:inherit}
 body.kata .ft-line{border-top-color:#E3D0AC!important}
 @media (max-width:760px){body.kata .ft-line{border-left-color:#E3D0AC!important}
 body.kata .ft-row span{min-height:64px}}
