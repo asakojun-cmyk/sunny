@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-20",
+ "checked": "2026-12-21",
  "schools": {
   "chiiki": {
    "name": "地域連携プラットフォーム",
@@ -78,8 +78,12 @@
    "pages": {
     "https://haa.athuman.com/academy/career/": {
      "snippets": [
+      "※各割引には条件があります。",
       "※各種割引制度は、お申し込みにあたって条件がございます。",
+      "ヒューマンアカデミーの割引制度",
       "入学金：55,000円（税込）※別途教材費が必要",
+      "再受講料の免除制度",
+      "受講料5％OFF",
       "各種割引制度",
       "（紹介者には5,000円相当のギフト券をプレゼント）"
      ],
@@ -264,20 +268,6 @@
  },
  "recent": [
   {
-   "date": "2026-12-14",
-   "school": "LEC東京リーガルマインド",
-   "url": "https://www.lec-jp.com/caricon/kouza/yousei/",
-   "kind": "増えた",
-   "text": "クリスマスキャンペーン"
-  },
-  {
-   "date": "2026-12-14",
-   "school": "LEC東京リーガルマインド",
-   "url": "https://www.lec-jp.com/caricon/kouza/yousei/",
-   "kind": "増えた",
-   "text": "クリスマスキャンペーン2026"
-  },
-  {
    "date": "2026-12-16",
    "school": "LEC東京リーガルマインド",
    "url": "https://www.lec-jp.com/caricon/kouza/yousei/",
@@ -325,6 +315,34 @@
    "url": "https://www.lec-jp.com/caricon/campaign/",
    "kind": "消えた",
    "text": "③ 公務員割引"
+  },
+  {
+   "date": "2026-12-21",
+   "school": "ヒューマンアカデミー",
+   "url": "https://haa.athuman.com/academy/career/",
+   "kind": "増えた",
+   "text": "※各割引には条件があります。"
+  },
+  {
+   "date": "2026-12-21",
+   "school": "ヒューマンアカデミー",
+   "url": "https://haa.athuman.com/academy/career/",
+   "kind": "増えた",
+   "text": "ヒューマンアカデミーの割引制度"
+  },
+  {
+   "date": "2026-12-21",
+   "school": "ヒューマンアカデミー",
+   "url": "https://haa.athuman.com/academy/career/",
+   "kind": "増えた",
+   "text": "再受講料の免除制度"
+  },
+  {
+   "date": "2026-12-21",
+   "school": "ヒューマンアカデミー",
+   "url": "https://haa.athuman.com/academy/career/",
+   "kind": "増えた",
+   "text": "受講料5％OFF"
   }
  ],
  "rewords": []
