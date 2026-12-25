@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "items": [
+  {
+   "title": "令和８年上半期雇用動向調査結果の概況",
+   "url": "https://www.mhlw.go.jp/toukei/itiran/roudou/koyou/doukou/27-1/index.html",
+   "date": "2026-12-24",
+   "source": "厚生労働省"
+  },
+  {
+   "title": "令和８年労働組合基礎調査の概況",
+   "url": "https://www.mhlw.go.jp/toukei/itiran/roudou/roushi/kiso/26/index.html",
+   "date": "2026-12-24",
+   "source": "厚生労働省"
+  },
   {
    "title": "労働基準法における「労働者」に関する研究会 第７回資料",
    "url": "https://www.mhlw.go.jp/stf/newpage_76119.html",
@@ -1487,18 +1499,6 @@
    "title": "令和8年度　厚生労働科学研究費補助金公募要項（3次）",
    "url": "https://www.mhlw.go.jp/stf/newpage_75086.html",
    "date": "2026-08-07",
-   "source": "厚生労働省"
-  },
-  {
-   "title": "第76回労働政策審議会職業安定分科会雇用対策基本問題部会建設労働専門委員会",
-   "url": "https://www.mhlw.go.jp/stf/newpage_75319.html",
-   "date": "2026-08-06",
-   "source": "厚生労働省"
-  },
-  {
-   "title": "特定一般教育訓練の指定講座を公表しました（令和８年10月１日付け指定）",
-   "url": "https://www.mhlw.go.jp/stf/newpage_75309.html",
-   "date": "2026-08-06",
    "source": "厚生労働省"
   }
  ]
