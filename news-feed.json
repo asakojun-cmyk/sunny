@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "items": [
+  {
+   "title": "労働災害発生状況",
+   "url": "https://www.mhlw.go.jp/bunya/roudoukijun/anzeneisei11/rousai-hassei/index.html",
+   "date": "2026-12-25",
+   "source": "厚生労働省"
+  },
+  {
+   "title": "第45回労働政策審議会労働政策基本部会を開催します",
+   "url": "https://www.mhlw.go.jp/stf/newpage_78262.html",
+   "date": "2026-12-25",
+   "source": "厚生労働省"
+  },
+  {
+   "title": "「キャリアコンサルタント講習の見直しに関する報告書」を公表します",
+   "url": "https://www.mhlw.go.jp/stf/newpage_78244.html",
+   "date": "2026-12-25",
+   "source": "厚生労働省"
+  },
   {
    "title": "令和８年上半期雇用動向調査結果の概況",
    "url": "https://www.mhlw.go.jp/toukei/itiran/roudou/koyou/doukou/27-1/index.html",
@@ -1480,24 +1498,6 @@
   {
    "title": "厚生労働省栄養系技官採用サイト",
    "url": "https://www.mhlw.go.jp/general/saiyo/eiyoukei/index.html",
-   "date": "2026-08-07",
-   "source": "厚生労働省"
-  },
-  {
-   "title": "令和７年「労働安全衛生調査（実態調査）」の結果を公表します",
-   "url": "https://www.mhlw.go.jp/toukei/list/r07-46-50b.html",
-   "date": "2026-08-07",
-   "source": "厚生労働省"
-  },
-  {
-   "title": "令和８(2026)年度人口動態統計特殊報告　「日本における人口動態（昭和30～令和６(1955～2024)年）-外国人を含む人口動態統計-」の概況",
-   "url": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/tokusyu/gaikoku26/index.html",
-   "date": "2026-08-07",
-   "source": "厚生労働省"
-  },
-  {
-   "title": "令和8年度　厚生労働科学研究費補助金公募要項（3次）",
-   "url": "https://www.mhlw.go.jp/stf/newpage_75086.html",
    "date": "2026-08-07",
    "source": "厚生労働省"
   }
