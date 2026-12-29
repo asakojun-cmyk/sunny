@@ -1,6 +1,12 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "items": [
+  {
+   "title": "労働基準関係法令違反に係る公表事案",
+   "url": "https://www.mhlw.go.jp/kinkyu/151106.html",
+   "date": "2026-12-28",
+   "source": "厚生労働省"
+  },
   {
    "title": "労働災害発生状況",
    "url": "https://www.mhlw.go.jp/bunya/roudoukijun/anzeneisei11/rousai-hassei/index.html",
@@ -1492,12 +1498,6 @@
   {
    "title": "第210回労働政策審議会労働条件分科会　議事録（2026年7月14日）",
    "url": "https://www.mhlw.go.jp/stf/newpage_75380.html",
-   "date": "2026-08-07",
-   "source": "厚生労働省"
-  },
-  {
-   "title": "厚生労働省栄養系技官採用サイト",
-   "url": "https://www.mhlw.go.jp/general/saiyo/eiyoukei/index.html",
    "date": "2026-08-07",
    "source": "厚生労働省"
   }
