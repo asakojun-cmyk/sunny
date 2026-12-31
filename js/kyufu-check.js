@@ -29,6 +29,7 @@
     if (typeof window.gtag === "function") window.gtag("event", "kyufu_check", { result: kind });
   }
 
+  var SHOUKAI = "ハローワークに「教育訓練給付金支給要件照会票」を出すと調べてもらえます。窓口・郵送・電子申請・代理の人で出せます。電話では受け付けていません。";
   var TOKUTEN = root.getAttribute("data-tokuten") || "";
 
   go.addEventListener("click", function () {
@@ -38,13 +39,18 @@
       out.hidden = false;
       return;
     }
-    var need = u.value === "never" ? 2 : 3;
+    /* 前に使った人は、前回の受講開始日より後の期間だけで3年以上(それより前は数えない) */
+    var used = u.value !== "never";
+    var need = used ? 3 : 2;
+    var unknown = p.value === "unknown";
     var years = { none: 0, lt2: 1, y2: 2, y3: 3 }[p.value];
     var no = [];
-    if (u.value === "in3") no.push("前に教育訓練給付金を受けてから3年たっていないと、支給されません。");
-    if (years < need) {
+    if (u.value === "in3") no.push("今回の受講開始日の前日から3年以内に教育訓練給付金を受けていると、支給されません。");
+    if (!unknown && years < need) {
       no.push(
-        years === 0
+        used
+          ? "前に使った人は、前回の受講開始日より後の期間だけで、3年以上必要です。"
+          : years === 0
           ? "雇用保険に入っていた期間がないと、対象になりません。"
           : "雇用保険に入っていた期間が、" + need + "年以上必要です。"
       );
@@ -54,16 +60,30 @@
       show("no", "対象にならない可能性が高いです", no);
       return;
     }
+    var kikan = [
+      used
+        ? "前に使った人は、前回の受講開始日より後の期間だけで、3年以上必要です。"
+        : "はじめて使う人は、雇用保険に入っていた期間が2年以上必要です。",
+      "自分の期間は、" + SHOUKAI
+    ];
     if (s.value === "over1") {
       show("maybe", "そのままでは対象になりませんが、確認をおすすめします", [
         "仕事を辞めてから受講開始まで、1年以内であることが条件です。",
         "ただし、妊娠・出産・育児などで受講を始められなかった人は、ハローワークで手続きをしていれば、この期間を最長20年まで延ばせる制度があります。"
-      ]);
+      ].concat(unknown ? kikan : []));
+      return;
+    }
+    if (unknown) {
+      show("maybe", "期間がわかると、対象になりそうかがわかります", kikan);
       return;
     }
     show("yes", "対象になる可能性があります", [
       "ハローワークでの手続きが必要です。手続きの締め切りは、受講開始の2週間前までです。期限を過ぎると受け取れません。",
       "余裕をもって、1か月前にはハローワークに相談しておくと安心です。"
-    ]);
+    ].concat(
+      used
+        ? ["前回の受講開始日より後の期間だけで、3年以上あることが条件です。はっきりしないときは、" + SHOUKAI]
+        : []
+    ));
   });
 })();
