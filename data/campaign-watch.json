@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31",
+ "checked": "2027-01-01",
  "schools": {
   "chiiki": {
    "name": "地域連携プラットフォーム",
@@ -258,40 +258,13 @@
      "snippets": [
       "早期にお申し込みの方には割引制度もあります（詳しくは説明会でご説明いたします）。"
      ],
-     "fails": 0
+     "fails": 1,
+     "error": "fetch failed"
     }
    }
   }
  },
  "recent": [
-  {
-   "date": "2026-12-25",
-   "school": "地域連携プラットフォーム",
-   "url": "https://careerjp.work/cc1/",
-   "kind": "消えた",
-   "text": "【最大5,000円割引特典】早稲田大学プロティアンキャリア研究所 設立記念イベント｜事前アンケートご協力のお願い"
-  },
-  {
-   "date": "2026-12-25",
-   "school": "LEC東京リーガルマインド",
-   "url": "https://www.lec-jp.com/caricon/kouza/yousei/",
-   "kind": "消えた",
-   "text": "エントリー不要！期間中のオンライン申込で全品ポイント＋2％還元！割引・特典との併用でさらにお得に"
-  },
-  {
-   "date": "2026-12-25",
-   "school": "LEC東京リーガルマインド",
-   "url": "https://www.lec-jp.com/caricon/kouza/yousei/",
-   "kind": "消えた",
-   "text": "クリスマスキャンペーン"
-  },
-  {
-   "date": "2026-12-25",
-   "school": "LEC東京リーガルマインド",
-   "url": "https://www.lec-jp.com/caricon/kouza/yousei/",
-   "kind": "消えた",
-   "text": "クリスマスキャンペーン2026"
-  },
   {
    "date": "2026-12-31",
    "school": "LEC東京リーガルマインド",
