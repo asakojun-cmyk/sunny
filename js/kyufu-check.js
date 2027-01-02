@@ -25,6 +25,13 @@
     last.className = "kc-out__note";
     last.textContent = "これは目安です。対象になるかどうかは、ハローワークで確認できます。";
     out.appendChild(last);
+    if (kind === "yes") {
+      /* 対象になりそうな人だけ、次の一歩（説明会）へ */
+      var nx = document.createElement("p");
+      nx.className = "kc-out__next";
+      nx.innerHTML = '次は、<wbr>気になる<wbr>学校の<wbr>説明会を<wbr>のぞいてみよう。<br><small>給付金の<wbr>対象かどうかは、<wbr>コースごとに<wbr>ちがいます。</small><br><a class="button button--primary" data-ev="kyufu_check_setsumeikai" href="../../schools/compare/#apply-h">6校の<wbr>説明会を<wbr>見てみよう <span aria-hidden="true" class="arw">▶︎</span></a>';
+      out.appendChild(nx);
+    }
     out.hidden = false;
     if (typeof window.gtag === "function") window.gtag("event", "kyufu_check", { result: kind });
   }
@@ -81,7 +88,7 @@
       used
         ? ["前回の受講開始日より後の期間だけで、3年以上あることが条件です。はっきりしないときは、" + SHOUKAI]
         : []
-    ).concat([
+    ).concat(s.value === "in1" ? ["受講を始める日が、仕事を辞めてから1年以内であることが条件です。"] : []).concat([
       "ハローワークでの手続きが必要です。手続きの締め切りは、受講開始の2週間前までです。期限を過ぎると受け取れません。",
       "余裕をもって、1か月前にはハローワークに相談しておくと安心です。"
     ]));
